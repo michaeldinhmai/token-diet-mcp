@@ -31,7 +31,18 @@ jobs:
             python: "3.13"
             install: all-extras
     steps:
-      - uses: actions/checkout@v4
+      # This repository uses git's SHA-256 object format, which actions/checkout
+      # can't fetch (it initializes a SHA-1 repo). Check out by hand instead.
+      - name: Checkout (SHA-256 repo)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}"
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')"
+          git -c http.extraheader="$auth" fetch -q --depth 1 origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
+          git log -1 --oneline
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
@@ -65,7 +76,18 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # This repository uses git's SHA-256 object format, which actions/checkout
+      # can't fetch (it initializes a SHA-1 repo). Check out by hand instead.
+      - name: Checkout (SHA-256 repo)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}"
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')"
+          git -c http.extraheader="$auth" fetch -q --depth 1 origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
+          git log -1 --oneline
       - uses: astral-sh/ruff-action@v3
         with:
           args: check --select F,E9,B --ignore B904
