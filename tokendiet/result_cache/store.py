@@ -15,6 +15,11 @@ MAX_CONTENT_CHARS = 2_000_000
 MAX_TTL_HOURS = 24 * 365
 DEFAULT_TTL_HOURS = 168
 SEMANTIC_SCAN_LIMIT = 20_000
+# Measured with `python -m tokendiet cache-calibrate` (CI runs it with the real model). For
+# bge-small-en-v1.5, paraphrases score 0.85-0.98 but near misses that need a different answer
+# ("undo last git commit" vs "undo last git push") reach 0.908; 0.92 is the lowest value that
+# served none of them. The hashing embedder scores both lower; 0.90 served no near miss there.
+DEFAULT_SIMILARITY = {"fastembed": 0.92, "hashing": 0.90}
 _NAMESPACE = re.compile(r"^[\w.\-:/]{1,64}$")
 _TRACKING = re.compile(r"^(utm_\w+|gclid|fbclid|mc_cid|mc_eid|ref_src)$", re.IGNORECASE)
 _NOW = "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')"
@@ -76,11 +81,12 @@ def check_namespace(namespace: str) -> str:
 
 
 class ResultCache:
-    def __init__(self, db: Database, counter: TokenCounter, embedders: EmbedderRegistry, default_similarity: float):
+    def __init__(self, db: Database, counter: TokenCounter, embedders: EmbedderRegistry,
+                 default_similarity: float | None = None):
         self.db = db
         self.counter = counter
         self.embedders = embedders
-        self.default_similarity = default_similarity
+        self.default_similarity = default_similarity  # None: pick by active embedder
 
     def put(self, query: str, content: str, namespace: str = "default", ttl_hours: float = DEFAULT_TTL_HOURS,
             source: str | None = None, cost_tokens: int | None = None) -> tuple[int, str, int]:
@@ -135,13 +141,20 @@ class ResultCache:
                                (ns, key_hash(norm))).fetchone()
         return int(row["id"]), ("replaced" if existing else "created"), tokens
 
+    def threshold(self) -> float:
+        """Default semantic threshold: TOKENDIET_SIMILARITY if set, else the active embedder's."""
+        if self.default_similarity is not None:
+            return self.default_similarity
+        embedder = self.embedders.get()
+        kind = "fastembed" if embedder is not None and embedder.model.startswith("fastembed:") else "hashing"
+        return DEFAULT_SIMILARITY[kind]
+
     def get(self, query: str, namespace: str = "default", min_similarity: float | None = None) -> CacheHit | None:
         ns = check_namespace(namespace)
         norm = normalize_query(query)
         if not norm:
             raise CacheError("query must not be empty")
-        threshold = self.default_similarity if min_similarity is None else min_similarity
-        if not 0.5 <= threshold <= 1.0:
+        if min_similarity is not None and not 0.5 <= min_similarity <= 1.0:
             raise CacheError("min_similarity must be between 0.5 and 1.0")
 
         row = self.db.query_one(
@@ -153,6 +166,8 @@ class ResultCache:
                 f"SELECT * FROM result_cache WHERE namespace = ? AND key_hash = ? AND {_LIVE}", (ns, key_hash(legacy))
             )
         tier, sim = "exact", 1.0
+        # Resolved only on an exact miss, so an exact hit never waits for the model to load.
+        threshold = (self.threshold() if min_similarity is None else min_similarity) if row is None else 1.0
         if row is None and threshold < 1.0:
             embedder = self.embedders.get()
             if embedder is not None:

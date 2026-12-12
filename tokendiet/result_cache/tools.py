@@ -32,7 +32,8 @@ def register(server: TokenDietServer) -> None:
     def cache_get(query: str, namespace: str = "default", min_similarity: float = 0.0) -> DietResult:
         """Look up a cached result before repeating a web fetch, docs lookup or research task.
         Tier 1: exact match on the normalized query/URL. Tier 2: local embedding similarity
-        >= min_similarity (0 = server default, 0.90; 1.0 = exact only). Returns the cached content
+        >= min_similarity (0 = server default: 0.92 with the fastembed model, 0.90 with the
+        fallback hashing embedder; 1.0 = exact only). Returns the cached content
         with where it came from, or a miss."""
         try:
             hit = cache.get(query, namespace, min_similarity or None)

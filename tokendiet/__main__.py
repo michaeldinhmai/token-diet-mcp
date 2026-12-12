@@ -80,14 +80,19 @@ def _cmd_calibrate(args: argparse.Namespace, settings: Settings) -> int:
     if embedder is None:
         print("semantic tier is off (TOKENDIET_EMBEDDER=off)")
         return 0
-    cal = calibrate(embedder, settings.similarity)
+    from tokendiet.result_cache.store import DEFAULT_SIMILARITY
+
+    current = settings.similarity
+    if current is None:
+        current = DEFAULT_SIMILARITY["fastembed" if embedder.model.startswith("fastembed:") else "hashing"]
+    cal = calibrate(embedder, current)
     if args.json:
         print(json.dumps({"model": cal.model, "min_hit": cal.min_hit, "max_miss": cal.max_miss,
-                          "suggested": cal.suggested, "current": settings.similarity,
+                          "suggested": cal.suggested, "current": current,
                           "rows": [{"sim": s, "should_hit": ok, "a": a, "b": b} for s, ok, a, b in cal.rows]},
                          indent=2))
     else:
-        print(render(cal, settings.similarity))
+        print(render(cal, current))
         if registry.describe() != cal.model:
             print(f"note: {registry.describe()}")
     return 0

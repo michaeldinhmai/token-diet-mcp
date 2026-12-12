@@ -89,6 +89,23 @@ def test_case_and_punctuation_variants_hit_exact_tier():
         db.close()
 
 
+def test_default_threshold_follows_embedder():
+    from tokendiet.result_cache.store import DEFAULT_SIMILARITY
+
+    with temp_settings() as s:
+        db = Database(s.db_path)
+        assert s.similarity is None  # unset env -> per-embedder default
+        auto = ResultCache(db, COUNTER, EmbedderRegistry("hashing", "m", Path("/tmp/td-models")))
+        assert auto.threshold() == DEFAULT_SIMILARITY["hashing"] == 0.90
+        fake = types.SimpleNamespace(model="fastembed:BAAI/bge-small-en-v1.5")
+        auto.embedders._active = fake
+        assert auto.threshold() == DEFAULT_SIMILARITY["fastembed"] == 0.92
+        assert ResultCache(db, COUNTER, auto.embedders, 0.8).threshold() == 0.8  # env override wins
+        db.close()
+    with temp_settings(TOKENDIET_SIMILARITY="0.95") as s:
+        assert s.similarity == 0.95
+
+
 def test_calibration_reports_separation():
     from tokendiet.result_cache.calibrate import PAIRS, calibrate, render
 

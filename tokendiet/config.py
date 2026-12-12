@@ -12,7 +12,7 @@ without a config file:
     TOKENDIET_RUN_TIMEOUT   default run_and_distill timeout in seconds (default 300, max 3600)
     TOKENDIET_EMBEDDER      auto | fastembed | hashing | off  (default auto: fastembed if installed)
     TOKENDIET_EMBED_MODEL   fastembed model name (default BAAI/bge-small-en-v1.5)
-    TOKENDIET_SIMILARITY    default semantic cache threshold, 0-1 (default 0.90)
+    TOKENDIET_SIMILARITY    semantic cache threshold, 0.5-1 (default: 0.92 fastembed, 0.90 hashing)
 """
 
 from __future__ import annotations
@@ -45,7 +45,7 @@ class Settings:
     run_timeout_s: int = 300
     embedder: str = "auto"
     embed_model: str = "BAAI/bge-small-en-v1.5"
-    similarity: float = 0.90
+    similarity: float | None = None  # None: per-embedder default (result_cache.store.DEFAULT_SIMILARITY)
 
     @classmethod
     def from_env(cls, env: dict[str, str] | None = None) -> "Settings":
@@ -88,13 +88,15 @@ class Settings:
         if embedder not in EMBEDDERS:
             raise ConfigError(f"TOKENDIET_EMBEDDER={embedder!r} is not one of {', '.join(EMBEDDERS)}")
         embed_model = (env.get("TOKENDIET_EMBED_MODEL") or "BAAI/bge-small-en-v1.5").strip()
-        sim_raw = (env.get("TOKENDIET_SIMILARITY") or "0.90").strip()
-        try:
-            similarity = float(sim_raw)
-        except ValueError as exc:
-            raise ConfigError(f"TOKENDIET_SIMILARITY={sim_raw!r} is not a number") from exc
-        if not 0.5 <= similarity <= 1.0:
-            raise ConfigError("TOKENDIET_SIMILARITY must be between 0.5 and 1.0")
+        sim_raw = (env.get("TOKENDIET_SIMILARITY") or "").strip()
+        similarity: float | None = None
+        if sim_raw:
+            try:
+                similarity = float(sim_raw)
+            except ValueError as exc:
+                raise ConfigError(f"TOKENDIET_SIMILARITY={sim_raw!r} is not a number") from exc
+            if not 0.5 <= similarity <= 1.0:
+                raise ConfigError("TOKENDIET_SIMILARITY must be between 0.5 and 1.0")
 
         return cls(
             home=home,

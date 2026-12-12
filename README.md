@@ -70,7 +70,7 @@ pip install -e '.[ast,semantic]'          # tree-sitter grammars + fastembed (bo
 python -m tokendiet embed-warmup          # one-time ~67 MB model download, so the first cache_get isn't slow
 python -m tokendiet cache-calibrate       # paraphrase vs near-miss similarity for your embedder
 python -m tokendiet init                  # creates ~/.tokendiet/state.db
-python -m tests.run_tests                 # 70 plain-assert tests
+python -m tests.run_tests                 # 71 plain-assert tests
 python -m tokendiet mcp-setup             # print config for all three clients
 python -m tokendiet mcp-setup --client claude-desktop --write   # or install it (backs up first)
 python -m tokendiet stats
@@ -106,7 +106,7 @@ tool makes no savings claim. Raise `ToolError` for messages the model should see
 | `TOKENDIET_RUN_TIMEOUT` | `300` | default `run_and_distill` timeout, seconds |
 | `TOKENDIET_EMBEDDER` | `auto` | `fastembed`, `hashing` (offline, lexical), or `off` (exact tier only) |
 | `TOKENDIET_EMBED_MODEL` | `BAAI/bge-small-en-v1.5` | any fastembed text model |
-| `TOKENDIET_SIMILARITY` | `0.90` | default semantic-hit threshold |
+| `TOKENDIET_SIMILARITY` | `0.92` fastembed, `0.90` hashing | default semantic-hit threshold; run `cache-calibrate` to check it for your model |
 
 ## context_pruner
 
@@ -131,6 +131,12 @@ Every lookup is logged in `cache_events` (exact / semantic / miss) for hit-rate 
 installed the model loads in a background thread at server start; if it can't load (offline first run)
 the cache falls back to the hashing embedder, which matches reworded queries that share most words but
 not synonyms.
+
+The fastembed default is 0.92, measured with `python -m tokendiet cache-calibrate` (CI runs it against
+the real bge-small model). Reworded questions scored 0.85 to 0.98, but questions that share most words
+and need a different answer scored up to 0.91 ("undo the last git commit" vs "undo the last git push").
+At 0.90 two of those twelve came back as wrong cached answers; at 0.92 none did, while 9 of 12
+paraphrases still hit. A miss costs one fetch; a wrong hit costs a wrong answer, so the default leans strict.
 
 ## run_and_distill guardrails
 
