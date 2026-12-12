@@ -161,3 +161,47 @@ def test_tool_file_path_claims_baseline_inline_does_not():
         assert rows[1]["baseline_tokens"] is None
         assert rows[2]["ok"] == 0
         server.runtime.db.close()
+
+
+def _ok_lines(n: int) -> list[str]:
+    return [f"ok   check_{i} handles the error path when the token is missing" for i in range(n)]
+
+
+def test_all_passing_logs_are_summarised():
+    # job-agent style: one ok line per check, error-ish words in names, expected-error chatter.
+    log = "\n".join(_ok_lines(40) + [
+        "[2026-12-12 22:13:20,542] WARNING in webapp: jobagent no-such-command failed: usage: jobagent [-h]",
+        "jobagent: error: argument command: invalid choice: 'no-such-command'",
+        "", "all passed"])
+    d = distill(log)
+    assert d.text.splitlines()[0].startswith("[distill: ") and "all passed" in d.text.splitlines()[0], d.text
+    assert "(40 passing lines collapsed)" in d.text and "check_7" not in d.text, d.text
+    assert "invalid choice" in d.text  # other output is kept, briefly
+    assert d.output_lines <= 8, d.text
+
+    unittest_log = "\n".join([f"test_{i} (tests.T.test_{i}) ... ok" for i in range(30)]
+                             + ["-" * 70, "Ran 30 tests in 0.40s", "", "OK"])
+    d = distill(unittest_log)
+    assert "all passed" in d.text and "Ran 30 tests" in d.text and d.output_lines <= 6, d.text
+
+    # An exit code of 0 from the runner is enough even without a summary line.
+    d = distill("\n".join(_ok_lines(10) + ["done"]), exit_code=0)
+    assert "all passed" in d.text and "exit 0" in d.text, d.text
+
+
+def test_failing_or_unknown_logs_are_not_called_passing():
+    fail = "\n".join(_ok_lines(10) + ["FAIL test_mcp.py", "Traceback (most recent call last):",
+                                      '  File "t.py", line 3, in <module>', "AssertionError: boom",
+                                      "", "15 of 18 files passed; failed: test_mcp.py"])
+    d = distill(fail)
+    assert "all passed" not in d.text and "AssertionError: boom" in d.text, d.text
+    # Summary says everything passed but the process exited non-zero: trust the exit code.
+    d = distill("\n".join(_ok_lines(10) + ["all passed"]), exit_code=1)
+    assert "all passed |" not in d.text.splitlines()[0], d.text
+    # ok lines with no summary and no exit code: not enough evidence.
+    d = distill("\n".join(_ok_lines(10)))
+    assert "all passed" not in d.text.splitlines()[0], d.text
+    # pytest "1 failed, 9 passed" must not read as passing.
+    d = distill("\n".join([f"t.py::test_{i} PASSED" for i in range(9)] + ["t.py::test_x FAILED",
+                                                                          "==== 1 failed, 9 passed in 0.2s ===="]))
+    assert "all passed |" not in d.text.splitlines()[0], d.text

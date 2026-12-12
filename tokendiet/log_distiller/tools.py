@@ -97,7 +97,7 @@ def register(server: TokenDietServer) -> None:
             _audit(rt, command, workdir, allowed=False, deny_reason=str(exc))
             raise ToolError(str(exc)) from exc
         try:
-            dist = distill(res.output, format_hint, max_lines)
+            dist = distill(res.output, format_hint, max_lines, exit_code=res.exit_code)
         except ValueError as exc:
             raise ToolError(str(exc)) from exc
 

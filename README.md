@@ -68,8 +68,9 @@ instead of taking the whole server down.
 python3.11 -m venv .venv && source .venv/bin/activate   # 3.11+; sqlite3 must have FTS5
 pip install -e '.[ast,semantic]'          # tree-sitter grammars + fastembed (both optional)
 python -m tokendiet embed-warmup          # one-time ~67 MB model download, so the first cache_get isn't slow
+python -m tokendiet cache-calibrate       # paraphrase vs near-miss similarity for your embedder
 python -m tokendiet init                  # creates ~/.tokendiet/state.db
-python -m tests.run_tests                 # 63 plain-assert tests
+python -m tests.run_tests                 # 70 plain-assert tests
 python -m tokendiet mcp-setup             # print config for all three clients
 python -m tokendiet mcp-setup --client claude-desktop --write   # or install it (backs up first)
 python -m tokendiet stats
@@ -115,12 +116,15 @@ returns one definition with its enclosing class header and only the imports its 
 Parses are cached in `ast_cache` by path + SHA-256 + extractor/grammar version, and identical content
 under another path reuses the parse. `smart_diff` runs `git diff -w --ignore-blank-lines` and lists
 lockfiles, generated/minified/vendored files (including `linguist-generated` in `.gitattributes`),
-binaries and whitespace-only files by name with their +/- counts instead of their content.
+binaries and whitespace-only files by name with their +/- counts instead of their content. Output is
+capped at `max_total_lines` (default 600) and 120 lines per file; files past the cap are listed under
+"not shown" with their counts so you can diff them one at a time.
 
 ## result_cache
 
 `cache_get` tries an exact match on the normalized query first (URLs lose fragments and `utm_*`
-params, query strings are sorted, text is casefolded), then compares a local embedding against live
+params, query strings are sorted, text is casefolded with punctuation at either end dropped, so
+"What is X?" and "what is x" are the same key), then compares a local embedding against live
 entries in the same namespace and model. A hit counts `cost_tokens` as saved: what producing the
 result took (a sub-agent run, a raw page before summarizing), defaulting to the content's own size.
 Every lookup is logged in `cache_events` (exact / semantic / miss) for hit-rate stats. With fastembed
@@ -132,8 +136,9 @@ not synonyms.
 
 No shell (pipes, `&&`, redirection are rejected, not passed through). The executable must be on an
 allowlist of build/test/lint tools, and general-purpose ones are pinned to safe subcommands
-(`python -m pytest`, `npm test|run`, `go test|build|vet`, `docker build`…). `./gradlew`-style paths
-must sit inside `cwd`. Timeout kills the whole process group; output is captured to a temp file and
+(`python -m pytest`, `npm test|run`, `go test|build|vet`, `docker build`…). `python <script>.py` is
+allowed when the script resolves (symlinks followed) to a file inside `cwd`; `python -c` and scripts
+elsewhere are not. `./gradlew`-style paths must sit inside `cwd`. Timeout kills the whole process group; output is captured to a temp file and
 capped at 16 MB. Every attempt, allowed or denied, lands in `command_runs`. The tool is annotated
 destructive, so clients ask before each call. This blocks casual `rm`/`curl`/`git push`; it is not a
 sandbox, since `npm run x` and `make` run whatever the project defines.

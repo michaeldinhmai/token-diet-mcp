@@ -142,14 +142,22 @@ def _generated_attr(repo: Path, paths: list[str]) -> set[str]:
     return found
 
 
-def smart_diff(repo: Path, base_ref: str = "HEAD", context_lines: int = 3, max_lines_per_file: int = 150,
-               staged_only: bool = False) -> SmartDiff:
+DEFAULT_MAX_LINES_PER_FILE = 120
+DEFAULT_MAX_TOTAL_LINES = 600
+MIN_PARTIAL_LINES = 20
+
+
+def smart_diff(repo: Path, base_ref: str = "HEAD", context_lines: int = 3,
+               max_lines_per_file: int = DEFAULT_MAX_LINES_PER_FILE, staged_only: bool = False,
+               max_total_lines: int = DEFAULT_MAX_TOTAL_LINES) -> SmartDiff:
     if not repo.is_dir():
         raise DiffError(f"not a directory: {repo}")
     if not 0 <= context_lines <= 20:
         raise DiffError("context_lines must be between 0 and 20")
     if not 10 <= max_lines_per_file <= 5000:
         raise DiffError("max_lines_per_file must be between 10 and 5000")
+    if not 50 <= max_total_lines <= 20000:
+        raise DiffError("max_total_lines must be between 50 and 20000")
     top = Path(_git(repo, "rev-parse", "--show-toplevel").strip())
     ref = _validate_ref(top, base_ref)
 
@@ -165,7 +173,9 @@ def smart_diff(repo: Path, base_ref: str = "HEAD", context_lines: int = 3, max_l
 
     out: list[str] = []
     omitted: list[str] = []
+    deferred: list[str] = []
     kept = 0
+    budget = max_total_lines
     clean_paths = {f.path for f in clean_files}
     for path, f in raw_files.items():
         if path not in clean_paths and not f.binary:
@@ -180,28 +190,43 @@ def smart_diff(repo: Path, base_ref: str = "HEAD", context_lines: int = 3, max_l
             raw_f = raw_files.get(f.path, f)
             omitted.append(f"{f.path} ({reason}, +{raw_f.added} -{raw_f.removed})")
             continue
-        kept += 1
         status = "added" if f.old == "/dev/null" else "deleted" if f.new == "/dev/null" else (
             f"renamed from {f.old}" if f.old != f.new else "modified")
-        out.append(f"### {f.path} ({status}, +{f.added} -{f.removed})")
+        label = f"{f.path} ({status}, +{f.added} -{f.removed})"
         body = [ln for ln in f.lines if not ln.startswith(("rename from", "rename to", "new file mode", "deleted file mode", "old mode", "new mode"))]
-        if len(body) > max_lines_per_file:
-            out.extend(body[:max_lines_per_file])
-            out.append(f"… {len(body) - max_lines_per_file} more diff lines in {f.path}")
+        cap = min(max_lines_per_file, budget - 2)  # header + possible "more" line
+        if deferred or cap < min(len(body), MIN_PARTIAL_LINES):
+            # Once one file is deferred, defer the rest too so the output order stays git's order.
+            deferred.append(label)
+            continue
+        kept += 1
+        out.append(f"### {label}")
+        if len(body) > cap:
+            out.extend(body[:cap])
+            out.append(f"… {len(body) - cap} more diff lines in {f.path}")
+            budget -= cap + 2
         else:
             out.extend(body)
+            budget -= len(body) + 1
 
     untracked: list[str] = []
     if not staged_only:
         untracked = [u for u in _git(top, "ls-files", "--others", "--exclude-standard").splitlines() if u]
 
     head = f"smart_diff vs {ref}{' (staged)' if staged_only else ''}: {kept} file{'s' if kept != 1 else ''} shown"
+    if deferred:
+        head += f", {len(deferred)} not shown (output budget {max_total_lines} lines)"
     if omitted:
         head += f", {len(omitted)} omitted"
     lines = [head]
     if not out:
         lines.append("(no meaningful changes)")
     lines.extend(out)
+    if deferred:
+        lines.append("## not shown (output budget; diff these paths individually or raise max_total_lines)")
+        lines.extend(f"- {d}" for d in deferred[:50])
+        if len(deferred) > 50:
+            lines.append(f"- … {len(deferred) - 50} more")
     if omitted:
         lines.append("## omitted")
         lines.extend(f"- {o}" for o in omitted[:50])

@@ -7,6 +7,8 @@ Guardrails, in order:
 2. Allowlist. The executable must be a known build/test/lint tool, and for
    general-purpose tools (python, npm, go, docker…) the subcommand must be a
    build/test/check one. TOKENDIET_RUN_ALLOW adds executables (any arguments).
+   python/python3/py may also run a .py script that resolves to a file inside
+   cwd (`python tests/run_all.py`), but never `-c` or a script outside cwd.
 3. Path-qualified executables (./gradlew, node_modules/.bin/jest) must live
    inside cwd.
 4. Timeout with whole-process-group kill; output captured to a temp file and
@@ -68,6 +70,7 @@ DEFAULT_ALLOW: dict[str, list[str] | None] = {
 }
 DEFAULT_ALLOW["python3"] = DEFAULT_ALLOW["python"]
 DEFAULT_ALLOW["py"] = DEFAULT_ALLOW["python"]
+PYTHON_NAMES = {"python", "python3", "py"}
 
 QUIET_ENV = {
     "NO_COLOR": "1", "FORCE_COLOR": "0", "PY_COLORS": "0", "CLICOLOR": "0",
@@ -113,6 +116,22 @@ def _positional_match(args: list[str], allowed: list[str]) -> bool:
     return False
 
 
+def _script_inside_cwd(args: list[str], cwd: Path) -> bool:
+    """True when args is `<script>.py [script args…]` and the script is a file inside cwd.
+
+    Interpreter options before the script are refused: -c/-m/-i would change what runs.
+    """
+    if not args or args[0].startswith("-") or not args[0].endswith(".py"):
+        return False
+    script = Path(args[0])
+    resolved = (script if script.is_absolute() else cwd / script).resolve()
+    try:
+        resolved.relative_to(cwd.resolve())
+    except ValueError:
+        return False
+    return resolved.is_file()
+
+
 def check_command(command: str, cwd: Path, extra_allow: tuple[str, ...] = ()) -> list[str]:
     """Validate and resolve a command line. Returns argv with argv[0] resolved to a path."""
     try:
@@ -138,7 +157,9 @@ def check_command(command: str, cwd: Path, extra_allow: tuple[str, ...] = ()) ->
         )
     rule = allowed[name]
     if rule is not None and not _positional_match(argv[1:], rule):
-        raise CommandDenied(f"{name} is only allowed with: {', '.join(rule)}")
+        if not (name in PYTHON_NAMES and _script_inside_cwd(argv[1:], cwd)):
+            extra = " or a .py script inside cwd" if name in PYTHON_NAMES else ""
+            raise CommandDenied(f"{name} is only allowed with: {', '.join(rule)}{extra}")
 
     if os.sep in exe or (os.altsep and os.altsep in exe):
         resolved = (cwd / exe).resolve() if not Path(exe).is_absolute() else Path(exe).resolve()

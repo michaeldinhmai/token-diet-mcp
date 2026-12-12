@@ -4,6 +4,7 @@
     init        create/upgrade ~/.tokendiet/state.db and print where it is
     stats         savings dashboard across all modules (--json for raw numbers)
     embed-warmup  fetch/load the local embedding model for the semantic cache
+    cache-calibrate  measure paraphrase vs near-miss similarity to pick TOKENDIET_SIMILARITY
     mcp-setup   print or install client config for Claude Desktop, Claude Code, Cursor
 """
 
@@ -69,6 +70,29 @@ def _cmd_warmup(_: argparse.Namespace, settings: Settings) -> int:
     return 0
 
 
+def _cmd_calibrate(args: argparse.Namespace, settings: Settings) -> int:
+    from tokendiet.result_cache.calibrate import calibrate, render
+    from tokendiet.result_cache.embeddings import EmbedderRegistry
+
+    settings.ensure_home()
+    registry = EmbedderRegistry(settings.embedder, settings.embed_model, settings.home / "models")
+    embedder = registry.get()
+    if embedder is None:
+        print("semantic tier is off (TOKENDIET_EMBEDDER=off)")
+        return 0
+    cal = calibrate(embedder, settings.similarity)
+    if args.json:
+        print(json.dumps({"model": cal.model, "min_hit": cal.min_hit, "max_miss": cal.max_miss,
+                          "suggested": cal.suggested, "current": settings.similarity,
+                          "rows": [{"sim": s, "should_hit": ok, "a": a, "b": b} for s, ok, a, b in cal.rows]},
+                         indent=2))
+    else:
+        print(render(cal, settings.similarity))
+        if registry.describe() != cal.model:
+            print(f"note: {registry.describe()}")
+    return 0
+
+
 def _cmd_setup(args: argparse.Namespace, _: Settings) -> int:
     from tokendiet.setup_clients import CLIENTS, run
 
@@ -94,6 +118,12 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser(
         "embed-warmup", help="download/load the local embedding model now instead of on the first cache_get"
     ).set_defaults(func=_cmd_warmup)
+
+    calib = sub.add_parser(
+        "cache-calibrate", help="show paraphrase vs near-miss similarity for the active embedder"
+    )
+    calib.add_argument("--json", action="store_true", help="machine-readable output")
+    calib.set_defaults(func=_cmd_calibrate)
 
     setup = sub.add_parser("mcp-setup", help="print or install client MCP config")
     setup.add_argument(

@@ -7,7 +7,12 @@ from pathlib import Path
 
 from mcp.server.mcpserver.exceptions import ToolError
 
-from tokendiet.context_pruner.diff import DiffError, smart_diff as run_smart_diff
+from tokendiet.context_pruner.diff import (
+    DEFAULT_MAX_LINES_PER_FILE,
+    DEFAULT_MAX_TOTAL_LINES,
+    DiffError,
+    smart_diff as run_smart_diff,
+)
 from tokendiet.context_pruner.languages import GrammarUnavailable
 from tokendiet.context_pruner.skeleton import PrunerError, build_skeleton, find_symbols, render_symbol
 from tokendiet.context_pruner.symbols import SymbolIndex, UnsupportedFile
@@ -77,14 +82,18 @@ def register(server: TokenDietServer) -> None:
         repo_path: str,
         base_ref: str = "HEAD",
         context_lines: int = 3,
-        max_lines_per_file: int = 150,
+        max_lines_per_file: int = DEFAULT_MAX_LINES_PER_FILE,
         staged_only: bool = False,
+        max_total_lines: int = DEFAULT_MAX_TOTAL_LINES,
     ) -> DietResult:
         """git diff of the working tree (or index, with staged_only) against base_ref, with lockfiles,
         generated/vendored/minified files, binaries and whitespace-only changes listed by name
-        instead of shown. Savings are measured against the plain `git diff` output."""
+        instead of shown. Output is capped at max_total_lines (default 600); files past the cap are
+        listed by name with +/- counts so you can diff them individually. Savings are measured
+        against the plain `git diff` output."""
         try:
-            res = run_smart_diff(_path(repo_path), base_ref, context_lines, max_lines_per_file, staged_only)
+            res = run_smart_diff(_path(repo_path), base_ref, context_lines, max_lines_per_file, staged_only,
+                                 max_total_lines)
         except DiffError as exc:
             raise ToolError(str(exc)) from exc
         return DietResult(res.text, baseline_text=res.raw_diff)

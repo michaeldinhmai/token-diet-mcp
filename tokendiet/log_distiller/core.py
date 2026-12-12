@@ -7,6 +7,7 @@ from functools import partial
 
 from tokendiet.log_distiller import pipelines as P
 from tokendiet.log_distiller.detect import FORMATS, detect
+from tokendiet.log_distiller.passing import summarise_if_all_passed
 from tokendiet.log_distiller.text import Section, clean_lines, find_exit_code
 
 PIPELINES: dict[str, P.Pipeline] = {
@@ -76,7 +77,9 @@ def _nested(lines: list[str], budget: int, opts: P.Options) -> list[str]:
     return [f"[{fmt}]"] + flat if flat else [ln for ln in lines if ln.strip()][-budget:]
 
 
-def distill(text: str, format_hint: str = "auto", max_lines: int = 60, context: int = 3) -> Distilled:
+def distill(text: str, format_hint: str = "auto", max_lines: int = 60, context: int = 3,
+            exit_code: int | None = None) -> Distilled:
+    """exit_code: the process exit status when the caller knows it (run_and_distill does)."""
     if not MIN_LINES <= max_lines <= MAX_LINES:
         raise ValueError(f"max_lines must be between {MIN_LINES} and {MAX_LINES}")
     if not 0 <= context <= 20:
@@ -94,13 +97,22 @@ def distill(text: str, format_hint: str = "auto", max_lines: int = 60, context: 
     fmt = hint
     if hint == "auto":
         fmt, scores = detect("\n".join(lines))
+    found_exit = find_exit_code(lines)
+    known_exit = exit_code if exit_code is not None else found_exit
+    passed = summarise_if_all_passed(lines, known_exit)
+    if passed is not None:
+        body = passed[: max_lines - 1]
+        head = f"[distill: {fmt} | all passed | {raw_count} → {len(body)} lines"
+        head += f" | exit {known_exit}]" if known_exit is not None else "]"
+        return Distilled("\n".join([head, *body]), fmt, known_exit, raw_count, len(body) + 1, scores)
+
     opts = P.Options(context=context)
     sections = _run_pipeline(fmt, lines, opts)
     used = fmt
     if not any(sections):
         sections, used = P.generic_log(lines, opts), "generic_log"
 
-    exit_code = find_exit_code(lines)
+    exit_code = found_exit
     body = _flatten(sections, max_lines - 1)
     if not body and raw_count <= max_lines - 1:
         body = lines  # short and unremarkable: return as-is

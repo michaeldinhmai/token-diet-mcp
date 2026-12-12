@@ -140,3 +140,25 @@ def test_tools_end_to_end_and_savings_logged():
             "SELECT baseline_tokens, tokens_saved FROM tool_calls WHERE tool = 'get_working_context'")
         assert row["baseline_tokens"] > 1000 and row["tokens_saved"] > 800, dict(row)
         server.runtime.db.close()
+
+
+def test_working_context_keeps_whole_values_that_fit():
+    with temp_settings() as s:
+        db = Database(s.db_path)
+        st = MemoryStore(db)
+        counter = TokenCounter("heuristic")
+        # ~300 chars: longer than the 240-char shortening limit, far under the 450-token budget.
+        long_value = ("Run tests with python tests/run_all.py; each file runs in its own process because "
+                      "they patch module globals. Never mock httpx in test_sources, use the recorded fixtures "
+                      "under tests/fixtures instead, and keep the XSS check in test_xss.js passing under node 20+.")
+        assert len(long_value) > 240
+        st.upsert("project:job-agent", "rule", "testing", long_value)
+        digest, _ = st.working_context("job-agent", counter)
+        assert long_value in digest and "…" not in digest, digest
+
+        # When the budget is tight, long values are shortened so more memories fit.
+        for i in range(12):
+            st.upsert("project:job-agent", "rule", f"rule_{i}", f"rule {i}: " + "detail " * 60)
+        digest, _ = st.working_context("job-agent", counter, max_tokens=300)
+        assert counter.count(digest) <= 300 and "…" in digest
+        db.close()

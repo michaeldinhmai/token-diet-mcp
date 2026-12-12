@@ -230,3 +230,32 @@ def test_tools_end_to_end():
         assert rows["read_symbol"]["baseline_tokens"] > rows["read_symbol"]["output_tokens"]
         assert rows["repo_skeleton"]["baseline_tokens"] > 0
         server.runtime.db.close()
+
+
+def test_smart_diff_total_output_budget():
+    with tempfile.TemporaryDirectory() as tmp:
+        repo = _make_repo(Path(tmp))
+        for i in range(30):
+            (repo / f"mod_{i:02d}.py").write_text("".join(f"value_{j} = {j}\n" for j in range(80)))
+        _git(repo, "add", ".")
+        _git(repo, "commit", "-qm", "more")
+        for i in range(30):
+            p = repo / f"mod_{i:02d}.py"
+            p.write_text(p.read_text().replace(" = ", " = 1 + "))
+        res = smart_diff(repo, max_total_lines=400)
+        lines = res.text.splitlines()
+        shown = [ln for ln in lines if ln.startswith("### ")]
+        listed = [ln for ln in lines if ln.startswith("- mod_")]
+        assert 2 <= len(shown) < 30 and len(shown) + len(listed) == 30, (len(shown), len(listed))
+        body_end = lines.index("## not shown (output budget; diff these paths individually or raise max_total_lines)")
+        assert body_end <= 401, body_end
+        assert "not shown (output budget 400 lines)" in lines[0]
+        assert all("(modified, +80 -80)" in ln for ln in listed)
+        # Default cap keeps the whole output well under what a client will display.
+        assert len(smart_diff(repo).text.splitlines()) < 700
+        try:
+            smart_diff(repo, max_total_lines=10)
+        except DiffError as exc:
+            assert "max_total_lines" in str(exc)
+        else:
+            raise AssertionError("accepted max_total_lines=10")

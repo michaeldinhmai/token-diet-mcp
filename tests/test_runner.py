@@ -60,3 +60,26 @@ def test_run_real_pytest_and_timeout():
             res = run(["/bin/sh", "-c", "sleep 30"], cwd, 1)
             assert res.timed_out and res.exit_code is None and res.duration_ms < 10_000
             assert "killed after 1s timeout" in res.output
+
+
+def test_python_script_inside_cwd_is_allowed():
+    with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as other:
+        cwd = Path(tmp).resolve()
+        (cwd / "tests").mkdir()
+        (cwd / "tests" / "run_all.py").write_text("print('ok')\n")
+        (Path(other) / "evil.py").write_text("print('no')\n")
+        argv = check_command(f"{PY} tests/run_all.py alerts", cwd)
+        assert argv[1:] == ["tests/run_all.py", "alerts"], argv
+        res = run(argv, cwd, 30)
+        assert res.exit_code == 0 and "ok" in res.output
+        check_command(f"{PY} {cwd / 'tests' / 'run_all.py'}", cwd)  # absolute path inside cwd
+        _denied(f"{PY} {Path(other) / 'evil.py'}", cwd, "only allowed with")       # outside cwd
+        _denied(f"{PY} ../evil.py", cwd, "only allowed with")
+        _denied(f"{PY} tests/missing.py", cwd, "only allowed with")
+        _denied(f"{PY} -c print(1)", cwd, "only allowed with")
+        _denied(f"{PY} -i tests/run_all.py", cwd, "only allowed with")             # flags before script
+        _denied(f"{PY} tests", cwd, "only allowed with")                           # not a .py file
+        _denied(f"{PY} -m pip install x", cwd, "or a .py script inside cwd")
+        if os.name == "posix":
+            (cwd / "link.py").symlink_to(Path(other) / "evil.py")
+            _denied(f"{PY} link.py", cwd, "only allowed with")                     # symlink escaping cwd

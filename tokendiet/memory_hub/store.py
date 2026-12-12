@@ -222,6 +222,7 @@ class MemoryStore:
             return f"{title}\n{hint}", ""
 
         budget = max_tokens - counter.count(title) - 20  # headings + footer allowance
+        # Pass 1: fit as many memories as possible, long values shortened to DIGEST_VALUE_CHARS.
         chosen: list[tuple[Memory, str]] = []
         used = 0
         for m in sorted(memories, key=priority):  # stable: newest first within a priority
@@ -231,6 +232,16 @@ class MemoryStore:
                 continue
             chosen.append((m, text))
             used += cost
+        # Pass 2: restore full values, highest priority first, wherever the leftover budget allows.
+        # A memory is only shortened when keeping it whole would push something else out.
+        for idx, (m, short) in enumerate(chosen):
+            whole = line(m, True)
+            if whole == short:
+                continue
+            extra = counter.count(whole) - counter.count(short)
+            if used + extra <= budget:
+                chosen[idx] = (m, whole)
+                used += extra
         digest = _render(title, chosen, project_scope)
         dropped = len(memories) - len(chosen)
         if dropped:

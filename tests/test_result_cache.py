@@ -40,7 +40,11 @@ def test_normalize_query():
     a = normalize_query("HTTPS://Docs.Python.org:443/3/library/?b=2&a=1&utm_source=x#frag")
     assert a == "https://docs.python.org/3/library?a=1&b=2", a
     assert normalize_query("https://x.dev/a/") == normalize_query("https://x.dev/a")
-    assert normalize_query("  How   do I\tUSE pytest? ") == "how do i use pytest?"
+    assert normalize_query("  How   do I\tUSE pytest? ") == "how do i use pytest"
+    assert normalize_query("What is X?") == normalize_query("what is x") == normalize_query('"What is X?!"')
+    assert normalize_query("how do I use C++?") == "how do i use c++"   # trailing + and # are meaningful
+    assert normalize_query("C#") == "c#" and normalize_query("node.js vs deno") == "node.js vs deno"
+    assert normalize_query("???") == "???"                               # never normalizes to empty
 
 
 def test_exact_replace_ttl_and_namespaces():
@@ -64,6 +68,50 @@ def test_exact_replace_ttl_and_namespaces():
         # the expired row was purged by the put
         assert db.query_one("SELECT COUNT(*) FROM result_cache WHERE query LIKE 'https%'")[0] == 0
         db.close()
+
+
+def test_case_and_punctuation_variants_hit_exact_tier():
+    with temp_settings() as s:
+        db = Database(s.db_path)
+        c = _cache(db)
+        c.put("What is the default port for Postgres?", "5432")
+        for variant in ("what is the default port for postgres", "WHAT IS THE DEFAULT PORT FOR POSTGRES?!",
+                        "  What is the default port for Postgres. "):
+            hit = c.get(variant)
+            assert hit and hit.tier == "exact" and hit.content == "5432", (variant, hit)
+        # Entries stored under the old key (punctuation kept) still hit exactly, and re-putting replaces them.
+        from tokendiet.result_cache.store import key_hash
+        db.execute("UPDATE result_cache SET key_hash = ?, query = 'Old?' WHERE id = 1", (key_hash("old?"),))
+        assert c.get("Old?").tier == "exact"
+        c.put("Old?", "new")
+        rows = db.query("SELECT content FROM result_cache WHERE query = 'Old?'")
+        assert [r[0] for r in rows] == ["new"], rows
+        db.close()
+
+
+def test_calibration_reports_separation():
+    from tokendiet.result_cache.calibrate import PAIRS, calibrate, render
+
+    cal = calibrate(HashingEmbedder(), 0.90)
+    assert len(cal.rows) == len(PAIRS) and cal.model == HASH_MODEL
+    hits_at_suggested = cal.hits_at[cal.suggested]
+    assert hits_at_suggested[1] == 0  # the suggestion never serves a near miss
+    text = render(cal, 0.90)
+    assert "<- current" in text and "suggested TOKENDIET_SIMILARITY=" in text
+    buf = io.StringIO()
+    with temp_settings() as s:
+        saved = {k: os.environ.get(k) for k in ("TOKENDIET_HOME", "TOKENDIET_EMBEDDER")}
+        os.environ.update(TOKENDIET_HOME=str(s.home), TOKENDIET_EMBEDDER="hashing")
+        try:
+            with redirect_stdout(buf):
+                assert main(["cache-calibrate", "--json"]) == 0
+        finally:
+            for k, v in saved.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+    assert json.loads(buf.getvalue())["model"] == HASH_MODEL
 
 
 def test_semantic_tier_threshold_and_model_isolation():

@@ -39,9 +39,14 @@ class CacheHit:
     cost_tokens: int
 
 
+# Edge punctuation that doesn't change what is being asked. Trailing + and # stay (C++, C#),
+# and so does anything inside the text (node.js, v2.3, "a, b").
+_EDGE_PUNCT = "?!.,;:…？！。、'\"`“”‘’«»¿¡()[]{}<>*_~ \t\r\n"
+
+
 def normalize_query(query: str) -> str:
     """URLs: lowercase scheme/host, drop fragment + tracking params, sort params, trim trailing '/'.
-    Text: casefold and collapse whitespace."""
+    Text: casefold, collapse whitespace, strip punctuation at either end ("What is X?" == "what is x")."""
     q = (query or "").strip()
     if re.match(r"^https?://", q, re.IGNORECASE):
         parts = urlsplit(q)
@@ -49,7 +54,14 @@ def normalize_query(query: str) -> str:
         path = parts.path.rstrip("/") or "/"
         netloc = parts.netloc.lower().removesuffix(":443").removesuffix(":80")
         return urlunsplit((parts.scheme.lower(), netloc, path, urlencode(params), ""))
-    return " ".join(q.casefold().split())
+    text = " ".join(q.casefold().split())
+    return text.strip(_EDGE_PUNCT) or text  # a query that is all punctuation keeps it
+
+
+def _legacy_normalize(query: str) -> str:
+    """Key normalization before edge punctuation was stripped; still looked up so old entries hit."""
+    q = (query or "").strip()
+    return q if re.match(r"^https?://", q, re.IGNORECASE) else " ".join(q.casefold().split())
 
 
 def key_hash(normalized: str) -> str:
@@ -99,6 +111,10 @@ class ResultCache:
             conn.execute(
                 f"DELETE FROM result_cache WHERE id IN (SELECT id FROM result_cache WHERE expires_at <= {_NOW} LIMIT 500)"
             )
+            legacy = _legacy_normalize(query)
+            if legacy != norm:
+                # Re-storing an entry saved under the old key normalization replaces it.
+                conn.execute("DELETE FROM result_cache WHERE namespace = ? AND key_hash = ?", (ns, key_hash(legacy)))
             existing = conn.execute(
                 "SELECT id FROM result_cache WHERE namespace = ? AND key_hash = ?", (ns, key_hash(norm))
             ).fetchone()
@@ -131,6 +147,11 @@ class ResultCache:
         row = self.db.query_one(
             f"SELECT * FROM result_cache WHERE namespace = ? AND key_hash = ? AND {_LIVE}", (ns, key_hash(norm))
         )
+        legacy = _legacy_normalize(query)
+        if row is None and legacy != norm:
+            row = self.db.query_one(
+                f"SELECT * FROM result_cache WHERE namespace = ? AND key_hash = ? AND {_LIVE}", (ns, key_hash(legacy))
+            )
         tier, sim = "exact", 1.0
         if row is None and threshold < 1.0:
             embedder = self.embedders.get()

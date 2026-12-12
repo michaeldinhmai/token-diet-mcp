@@ -73,6 +73,16 @@ jobs:
           python -m tokendiet init
           python -m tokendiet stats
           python -m tokendiet mcp-setup --client cursor
+          python -m tokendiet cache-calibrate
+      # Real-model check of the semantic threshold. Downloads bge-small (~70 MB) from
+      # Hugging Face, so it only runs in all-extras jobs and never fails the build.
+      - name: Semantic threshold calibration (fastembed)
+        if: matrix.install == 'all-extras'
+        continue-on-error: true
+        env:
+          TOKENDIET_HOME: ${{ runner.temp }}/tokendiet
+          TOKENDIET_EMBEDDER: fastembed
+        run: python -m tokendiet cache-calibrate
 
   lint:
     runs-on: ubuntu-latest
