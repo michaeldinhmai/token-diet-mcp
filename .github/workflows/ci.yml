@@ -54,7 +54,8 @@ jobs:
           if [ "${{ matrix.install }}" = "core" ]; then
             pip install -e .
           else
-            pip install -e '.[ast,semantic,tiktoken]'
+            # pytest is only the program run_and_distill's integration test executes.
+            pip install -e '.[ast,semantic,tiktoken]' pytest
           fi
       - name: Check sqlite3 has FTS5
         run: python -c "import sqlite3; c=sqlite3.connect(':memory:'); c.execute('create virtual table t using fts5(x)'); print('sqlite', sqlite3.sqlite_version)"
