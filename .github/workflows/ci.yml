@@ -89,6 +89,6 @@ jobs:
           git -c http.extraheader="$auth" fetch -q --depth 1 origin "${GITHUB_SHA}"
           git checkout -q FETCH_HEAD
           git log -1 --oneline
-      - uses: astral-sh/ruff-action@v4
+      - uses: astral-sh/ruff-action@v4.1.0
         with:
           args: check --select F,E9,B --ignore B904
