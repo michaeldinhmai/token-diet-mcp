@@ -1,0 +1,231 @@
+[INFO] Scanning for projects...
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib0/lib0/1.0/lib0-1.0.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib1/lib1/1.1/lib1-1.1.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib2/lib2/1.2/lib2-1.2.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib3/lib3/1.3/lib3-1.3.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib4/lib4/1.4/lib4-1.4.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib5/lib5/1.5/lib5-1.5.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib6/lib6/1.6/lib6-1.6.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib7/lib7/1.7/lib7-1.7.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib8/lib8/1.8/lib8-1.8.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib9/lib9/1.9/lib9-1.9.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib10/lib10/1.10/lib10-1.10.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib11/lib11/1.11/lib11-1.11.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib12/lib12/1.12/lib12-1.12.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib13/lib13/1.13/lib13-1.13.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib14/lib14/1.14/lib14-1.14.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib15/lib15/1.15/lib15-1.15.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib16/lib16/1.16/lib16-1.16.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib17/lib17/1.17/lib17-1.17.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib18/lib18/1.18/lib18-1.18.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib19/lib19/1.19/lib19-1.19.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib20/lib20/1.20/lib20-1.20.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib21/lib21/1.21/lib21-1.21.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib22/lib22/1.22/lib22-1.22.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib23/lib23/1.23/lib23-1.23.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib24/lib24/1.24/lib24-1.24.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib25/lib25/1.25/lib25-1.25.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib26/lib26/1.26/lib26-1.26.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib27/lib27/1.27/lib27-1.27.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib28/lib28/1.28/lib28-1.28.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib29/lib29/1.29/lib29-1.29.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib30/lib30/1.30/lib30-1.30.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib31/lib31/1.31/lib31-1.31.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib32/lib32/1.32/lib32-1.32.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib33/lib33/1.33/lib33-1.33.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib34/lib34/1.34/lib34-1.34.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib35/lib35/1.35/lib35-1.35.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib36/lib36/1.36/lib36-1.36.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib37/lib37/1.37/lib37-1.37.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib38/lib38/1.38/lib38-1.38.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib39/lib39/1.39/lib39-1.39.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib40/lib40/1.40/lib40-1.40.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib41/lib41/1.41/lib41-1.41.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib42/lib42/1.42/lib42-1.42.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib43/lib43/1.43/lib43-1.43.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib44/lib44/1.44/lib44-1.44.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib45/lib45/1.45/lib45-1.45.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib46/lib46/1.46/lib46-1.46.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib47/lib47/1.47/lib47-1.47.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib48/lib48/1.48/lib48-1.48.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib49/lib49/1.49/lib49-1.49.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib50/lib50/1.50/lib50-1.50.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib51/lib51/1.51/lib51-1.51.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib52/lib52/1.52/lib52-1.52.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib53/lib53/1.53/lib53-1.53.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib54/lib54/1.54/lib54-1.54.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib55/lib55/1.55/lib55-1.55.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib56/lib56/1.56/lib56-1.56.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib57/lib57/1.57/lib57-1.57.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib58/lib58/1.58/lib58-1.58.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib59/lib59/1.59/lib59-1.59.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib60/lib60/1.60/lib60-1.60.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib61/lib61/1.61/lib61-1.61.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib62/lib62/1.62/lib62-1.62.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib63/lib63/1.63/lib63-1.63.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib64/lib64/1.64/lib64-1.64.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib65/lib65/1.65/lib65-1.65.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib66/lib66/1.66/lib66-1.66.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib67/lib67/1.67/lib67-1.67.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib68/lib68/1.68/lib68-1.68.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib69/lib69/1.69/lib69-1.69.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib70/lib70/1.70/lib70-1.70.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib71/lib71/1.71/lib71-1.71.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib72/lib72/1.72/lib72-1.72.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib73/lib73/1.73/lib73-1.73.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib74/lib74/1.74/lib74-1.74.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib75/lib75/1.75/lib75-1.75.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib76/lib76/1.76/lib76-1.76.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib77/lib77/1.77/lib77-1.77.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib78/lib78/1.78/lib78-1.78.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib79/lib79/1.79/lib79-1.79.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib80/lib80/1.80/lib80-1.80.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib81/lib81/1.81/lib81-1.81.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib82/lib82/1.82/lib82-1.82.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib83/lib83/1.83/lib83-1.83.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib84/lib84/1.84/lib84-1.84.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib85/lib85/1.85/lib85-1.85.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib86/lib86/1.86/lib86-1.86.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib87/lib87/1.87/lib87-1.87.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib88/lib88/1.88/lib88-1.88.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib89/lib89/1.89/lib89-1.89.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib90/lib90/1.90/lib90-1.90.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib91/lib91/1.91/lib91-1.91.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib92/lib92/1.92/lib92-1.92.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib93/lib93/1.93/lib93-1.93.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib94/lib94/1.94/lib94-1.94.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib95/lib95/1.95/lib95-1.95.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib96/lib96/1.96/lib96-1.96.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib97/lib97/1.97/lib97-1.97.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib98/lib98/1.98/lib98-1.98.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib99/lib99/1.99/lib99-1.99.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib100/lib100/1.100/lib100-1.100.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib101/lib101/1.101/lib101-1.101.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib102/lib102/1.102/lib102-1.102.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib103/lib103/1.103/lib103-1.103.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib104/lib104/1.104/lib104-1.104.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib105/lib105/1.105/lib105-1.105.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib106/lib106/1.106/lib106-1.106.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib107/lib107/1.107/lib107-1.107.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib108/lib108/1.108/lib108-1.108.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib109/lib109/1.109/lib109-1.109.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib110/lib110/1.110/lib110-1.110.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib111/lib111/1.111/lib111-1.111.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib112/lib112/1.112/lib112-1.112.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib113/lib113/1.113/lib113-1.113.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib114/lib114/1.114/lib114-1.114.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib115/lib115/1.115/lib115-1.115.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib116/lib116/1.116/lib116-1.116.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib117/lib117/1.117/lib117-1.117.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib118/lib118/1.118/lib118-1.118.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib119/lib119/1.119/lib119-1.119.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib120/lib120/1.120/lib120-1.120.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib121/lib121/1.121/lib121-1.121.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib122/lib122/1.122/lib122-1.122.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib123/lib123/1.123/lib123-1.123.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib124/lib124/1.124/lib124-1.124.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib125/lib125/1.125/lib125-1.125.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib126/lib126/1.126/lib126-1.126.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib127/lib127/1.127/lib127-1.127.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib128/lib128/1.128/lib128-1.128.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib129/lib129/1.129/lib129-1.129.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib130/lib130/1.130/lib130-1.130.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib131/lib131/1.131/lib131-1.131.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib132/lib132/1.132/lib132-1.132.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib133/lib133/1.133/lib133-1.133.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib134/lib134/1.134/lib134-1.134.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib135/lib135/1.135/lib135-1.135.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib136/lib136/1.136/lib136-1.136.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib137/lib137/1.137/lib137-1.137.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib138/lib138/1.138/lib138-1.138.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib139/lib139/1.139/lib139-1.139.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib140/lib140/1.140/lib140-1.140.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib141/lib141/1.141/lib141-1.141.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib142/lib142/1.142/lib142-1.142.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib143/lib143/1.143/lib143-1.143.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib144/lib144/1.144/lib144-1.144.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib145/lib145/1.145/lib145-1.145.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib146/lib146/1.146/lib146-1.146.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib147/lib147/1.147/lib147-1.147.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib148/lib148/1.148/lib148-1.148.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/lib149/lib149/1.149/lib149-1.149.pom
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.acme.billing.InvoiceServiceTest
+[ERROR] Tests run: 4, Failures: 1, Errors: 1, Skipped: 0, Time elapsed: 0.412 s <<< FAILURE! - in com.acme.billing.InvoiceServiceTest
+[ERROR] totalIncludesTax(com.acme.billing.InvoiceServiceTest)  Time elapsed: 0.031 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <107.0> but was: <100.0>
+	at org.junit.jupiter.api.AssertionUtils.fail(AssertionUtils.java:55)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:70)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:600)
+	at com.acme.billing.InvoiceServiceTest.totalIncludesTax(InvoiceServiceTest.java:31)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+
+[ERROR] loadsCustomer(com.acme.billing.InvoiceServiceTest)  Time elapsed: 0.004 s  <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "com.acme.billing.Customer.getRegion()" because "customer" is null
+	at com.acme.billing.TaxCalculator.rateFor(TaxCalculator.java:18)
+	at com.acme.billing.InvoiceService.total(InvoiceService.java:44)
+	at com.acme.billing.InvoiceServiceTest.loadsCustomer(InvoiceServiceTest.java:52)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively0(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively1(NodeTestTask.java:101)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively2(NodeTestTask.java:102)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively3(NodeTestTask.java:103)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively4(NodeTestTask.java:104)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively5(NodeTestTask.java:105)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively6(NodeTestTask.java:106)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively7(NodeTestTask.java:107)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively8(NodeTestTask.java:108)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively9(NodeTestTask.java:109)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively10(NodeTestTask.java:110)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively11(NodeTestTask.java:111)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively12(NodeTestTask.java:112)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively13(NodeTestTask.java:113)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively14(NodeTestTask.java:114)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively15(NodeTestTask.java:115)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively16(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively17(NodeTestTask.java:117)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively18(NodeTestTask.java:118)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively19(NodeTestTask.java:119)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively20(NodeTestTask.java:120)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively21(NodeTestTask.java:121)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively22(NodeTestTask.java:122)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively23(NodeTestTask.java:123)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively24(NodeTestTask.java:124)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively25(NodeTestTask.java:125)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively26(NodeTestTask.java:126)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively27(NodeTestTask.java:127)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively28(NodeTestTask.java:128)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively29(NodeTestTask.java:129)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively30(NodeTestTask.java:130)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively31(NodeTestTask.java:131)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively32(NodeTestTask.java:132)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively33(NodeTestTask.java:133)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively34(NodeTestTask.java:134)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively35(NodeTestTask.java:135)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively36(NodeTestTask.java:136)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively37(NodeTestTask.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively38(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively39(NodeTestTask.java:139)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   InvoiceServiceTest.totalIncludesTax:31 expected: <107.0> but was: <100.0>
+[ERROR] Errors: 
+[ERROR]   InvoiceServiceTest.loadsCustomer:52 NullPointer Cannot invoke "com.acme.billing.Customer.getRegion()" because "customer" is null
+[INFO] 
+[ERROR] Tests run: 4, Failures: 1, Errors: 1, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.112 s
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project billing: There are test failures.
+[ERROR] 
+[ERROR] -> [Help 1]
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.

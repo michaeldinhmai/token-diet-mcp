@@ -1,0 +1,427 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 512B done
+#1 DONE 0.0s
+#5 [base 1/4] FROM docker.io/library/python:3.12-slim@sha256:abc
+#5 DONE 0.0s
+#6 [base 2/4] WORKDIR /app
+#6 CACHED
+#7 [base 3/4] COPY requirements.txt .
+#7 CACHED
+#8 [base 4/4] RUN pip install -r requirements.txt
+#8 1.000 Collecting package0==1.0.0
+#8 1.000   Downloading package0-1.0.0-py3-none-any.whl (12 kB)
+#8 1.050 Collecting package1==1.1.0
+#8 1.050   Downloading package1-1.1.0-py3-none-any.whl (12 kB)
+#8 1.100 Collecting package2==1.2.0
+#8 1.100   Downloading package2-1.2.0-py3-none-any.whl (12 kB)
+#8 1.150 Collecting package3==1.3.0
+#8 1.150   Downloading package3-1.3.0-py3-none-any.whl (12 kB)
+#8 1.200 Collecting package4==1.4.0
+#8 1.200   Downloading package4-1.4.0-py3-none-any.whl (12 kB)
+#8 1.250 Collecting package5==1.5.0
+#8 1.250   Downloading package5-1.5.0-py3-none-any.whl (12 kB)
+#8 1.300 Collecting package6==1.6.0
+#8 1.300   Downloading package6-1.6.0-py3-none-any.whl (12 kB)
+#8 1.350 Collecting package7==1.7.0
+#8 1.350   Downloading package7-1.7.0-py3-none-any.whl (12 kB)
+#8 1.400 Collecting package8==1.8.0
+#8 1.400   Downloading package8-1.8.0-py3-none-any.whl (12 kB)
+#8 1.450 Collecting package9==1.9.0
+#8 1.450   Downloading package9-1.9.0-py3-none-any.whl (12 kB)
+#8 1.500 Collecting package10==1.10.0
+#8 1.500   Downloading package10-1.10.0-py3-none-any.whl (12 kB)
+#8 1.550 Collecting package11==1.11.0
+#8 1.550   Downloading package11-1.11.0-py3-none-any.whl (12 kB)
+#8 1.600 Collecting package12==1.12.0
+#8 1.600   Downloading package12-1.12.0-py3-none-any.whl (12 kB)
+#8 1.650 Collecting package13==1.13.0
+#8 1.650   Downloading package13-1.13.0-py3-none-any.whl (12 kB)
+#8 1.700 Collecting package14==1.14.0
+#8 1.700   Downloading package14-1.14.0-py3-none-any.whl (12 kB)
+#8 1.750 Collecting package15==1.15.0
+#8 1.750   Downloading package15-1.15.0-py3-none-any.whl (12 kB)
+#8 1.800 Collecting package16==1.16.0
+#8 1.800   Downloading package16-1.16.0-py3-none-any.whl (12 kB)
+#8 1.850 Collecting package17==1.17.0
+#8 1.850   Downloading package17-1.17.0-py3-none-any.whl (12 kB)
+#8 1.900 Collecting package18==1.18.0
+#8 1.900   Downloading package18-1.18.0-py3-none-any.whl (12 kB)
+#8 1.950 Collecting package19==1.19.0
+#8 1.950   Downloading package19-1.19.0-py3-none-any.whl (12 kB)
+#8 2.000 Collecting package20==1.20.0
+#8 2.000   Downloading package20-1.20.0-py3-none-any.whl (12 kB)
+#8 2.050 Collecting package21==1.21.0
+#8 2.050   Downloading package21-1.21.0-py3-none-any.whl (12 kB)
+#8 2.100 Collecting package22==1.22.0
+#8 2.100   Downloading package22-1.22.0-py3-none-any.whl (12 kB)
+#8 2.150 Collecting package23==1.23.0
+#8 2.150   Downloading package23-1.23.0-py3-none-any.whl (12 kB)
+#8 2.200 Collecting package24==1.24.0
+#8 2.200   Downloading package24-1.24.0-py3-none-any.whl (12 kB)
+#8 2.250 Collecting package25==1.25.0
+#8 2.250   Downloading package25-1.25.0-py3-none-any.whl (12 kB)
+#8 2.300 Collecting package26==1.26.0
+#8 2.300   Downloading package26-1.26.0-py3-none-any.whl (12 kB)
+#8 2.350 Collecting package27==1.27.0
+#8 2.350   Downloading package27-1.27.0-py3-none-any.whl (12 kB)
+#8 2.400 Collecting package28==1.28.0
+#8 2.400   Downloading package28-1.28.0-py3-none-any.whl (12 kB)
+#8 2.450 Collecting package29==1.29.0
+#8 2.450   Downloading package29-1.29.0-py3-none-any.whl (12 kB)
+#8 2.500 Collecting package30==1.30.0
+#8 2.500   Downloading package30-1.30.0-py3-none-any.whl (12 kB)
+#8 2.550 Collecting package31==1.31.0
+#8 2.550   Downloading package31-1.31.0-py3-none-any.whl (12 kB)
+#8 2.600 Collecting package32==1.32.0
+#8 2.600   Downloading package32-1.32.0-py3-none-any.whl (12 kB)
+#8 2.650 Collecting package33==1.33.0
+#8 2.650   Downloading package33-1.33.0-py3-none-any.whl (12 kB)
+#8 2.700 Collecting package34==1.34.0
+#8 2.700   Downloading package34-1.34.0-py3-none-any.whl (12 kB)
+#8 2.750 Collecting package35==1.35.0
+#8 2.750   Downloading package35-1.35.0-py3-none-any.whl (12 kB)
+#8 2.800 Collecting package36==1.36.0
+#8 2.800   Downloading package36-1.36.0-py3-none-any.whl (12 kB)
+#8 2.850 Collecting package37==1.37.0
+#8 2.850   Downloading package37-1.37.0-py3-none-any.whl (12 kB)
+#8 2.900 Collecting package38==1.38.0
+#8 2.900   Downloading package38-1.38.0-py3-none-any.whl (12 kB)
+#8 2.950 Collecting package39==1.39.0
+#8 2.950   Downloading package39-1.39.0-py3-none-any.whl (12 kB)
+#8 3.000 Collecting package40==1.40.0
+#8 3.000   Downloading package40-1.40.0-py3-none-any.whl (12 kB)
+#8 3.050 Collecting package41==1.41.0
+#8 3.050   Downloading package41-1.41.0-py3-none-any.whl (12 kB)
+#8 3.100 Collecting package42==1.42.0
+#8 3.100   Downloading package42-1.42.0-py3-none-any.whl (12 kB)
+#8 3.150 Collecting package43==1.43.0
+#8 3.150   Downloading package43-1.43.0-py3-none-any.whl (12 kB)
+#8 3.200 Collecting package44==1.44.0
+#8 3.200   Downloading package44-1.44.0-py3-none-any.whl (12 kB)
+#8 3.250 Collecting package45==1.45.0
+#8 3.250   Downloading package45-1.45.0-py3-none-any.whl (12 kB)
+#8 3.300 Collecting package46==1.46.0
+#8 3.300   Downloading package46-1.46.0-py3-none-any.whl (12 kB)
+#8 3.350 Collecting package47==1.47.0
+#8 3.350   Downloading package47-1.47.0-py3-none-any.whl (12 kB)
+#8 3.400 Collecting package48==1.48.0
+#8 3.400   Downloading package48-1.48.0-py3-none-any.whl (12 kB)
+#8 3.450 Collecting package49==1.49.0
+#8 3.450   Downloading package49-1.49.0-py3-none-any.whl (12 kB)
+#8 3.500 Collecting package50==1.50.0
+#8 3.500   Downloading package50-1.50.0-py3-none-any.whl (12 kB)
+#8 3.550 Collecting package51==1.51.0
+#8 3.550   Downloading package51-1.51.0-py3-none-any.whl (12 kB)
+#8 3.600 Collecting package52==1.52.0
+#8 3.600   Downloading package52-1.52.0-py3-none-any.whl (12 kB)
+#8 3.650 Collecting package53==1.53.0
+#8 3.650   Downloading package53-1.53.0-py3-none-any.whl (12 kB)
+#8 3.700 Collecting package54==1.54.0
+#8 3.700   Downloading package54-1.54.0-py3-none-any.whl (12 kB)
+#8 3.750 Collecting package55==1.55.0
+#8 3.750   Downloading package55-1.55.0-py3-none-any.whl (12 kB)
+#8 3.800 Collecting package56==1.56.0
+#8 3.800   Downloading package56-1.56.0-py3-none-any.whl (12 kB)
+#8 3.850 Collecting package57==1.57.0
+#8 3.850   Downloading package57-1.57.0-py3-none-any.whl (12 kB)
+#8 3.900 Collecting package58==1.58.0
+#8 3.900   Downloading package58-1.58.0-py3-none-any.whl (12 kB)
+#8 3.950 Collecting package59==1.59.0
+#8 3.950   Downloading package59-1.59.0-py3-none-any.whl (12 kB)
+#8 4.000 Collecting package60==1.60.0
+#8 4.000   Downloading package60-1.60.0-py3-none-any.whl (12 kB)
+#8 4.050 Collecting package61==1.61.0
+#8 4.050   Downloading package61-1.61.0-py3-none-any.whl (12 kB)
+#8 4.100 Collecting package62==1.62.0
+#8 4.100   Downloading package62-1.62.0-py3-none-any.whl (12 kB)
+#8 4.150 Collecting package63==1.63.0
+#8 4.150   Downloading package63-1.63.0-py3-none-any.whl (12 kB)
+#8 4.200 Collecting package64==1.64.0
+#8 4.200   Downloading package64-1.64.0-py3-none-any.whl (12 kB)
+#8 4.250 Collecting package65==1.65.0
+#8 4.250   Downloading package65-1.65.0-py3-none-any.whl (12 kB)
+#8 4.300 Collecting package66==1.66.0
+#8 4.300   Downloading package66-1.66.0-py3-none-any.whl (12 kB)
+#8 4.350 Collecting package67==1.67.0
+#8 4.350   Downloading package67-1.67.0-py3-none-any.whl (12 kB)
+#8 4.400 Collecting package68==1.68.0
+#8 4.400   Downloading package68-1.68.0-py3-none-any.whl (12 kB)
+#8 4.450 Collecting package69==1.69.0
+#8 4.450   Downloading package69-1.69.0-py3-none-any.whl (12 kB)
+#8 4.500 Collecting package70==1.70.0
+#8 4.500   Downloading package70-1.70.0-py3-none-any.whl (12 kB)
+#8 4.550 Collecting package71==1.71.0
+#8 4.550   Downloading package71-1.71.0-py3-none-any.whl (12 kB)
+#8 4.600 Collecting package72==1.72.0
+#8 4.600   Downloading package72-1.72.0-py3-none-any.whl (12 kB)
+#8 4.650 Collecting package73==1.73.0
+#8 4.650   Downloading package73-1.73.0-py3-none-any.whl (12 kB)
+#8 4.700 Collecting package74==1.74.0
+#8 4.700   Downloading package74-1.74.0-py3-none-any.whl (12 kB)
+#8 4.750 Collecting package75==1.75.0
+#8 4.750   Downloading package75-1.75.0-py3-none-any.whl (12 kB)
+#8 4.800 Collecting package76==1.76.0
+#8 4.800   Downloading package76-1.76.0-py3-none-any.whl (12 kB)
+#8 4.850 Collecting package77==1.77.0
+#8 4.850   Downloading package77-1.77.0-py3-none-any.whl (12 kB)
+#8 4.900 Collecting package78==1.78.0
+#8 4.900   Downloading package78-1.78.0-py3-none-any.whl (12 kB)
+#8 4.950 Collecting package79==1.79.0
+#8 4.950   Downloading package79-1.79.0-py3-none-any.whl (12 kB)
+#8 5.000 Collecting package80==1.80.0
+#8 5.000   Downloading package80-1.80.0-py3-none-any.whl (12 kB)
+#8 5.050 Collecting package81==1.81.0
+#8 5.050   Downloading package81-1.81.0-py3-none-any.whl (12 kB)
+#8 5.100 Collecting package82==1.82.0
+#8 5.100   Downloading package82-1.82.0-py3-none-any.whl (12 kB)
+#8 5.150 Collecting package83==1.83.0
+#8 5.150   Downloading package83-1.83.0-py3-none-any.whl (12 kB)
+#8 5.200 Collecting package84==1.84.0
+#8 5.200   Downloading package84-1.84.0-py3-none-any.whl (12 kB)
+#8 5.250 Collecting package85==1.85.0
+#8 5.250   Downloading package85-1.85.0-py3-none-any.whl (12 kB)
+#8 5.300 Collecting package86==1.86.0
+#8 5.300   Downloading package86-1.86.0-py3-none-any.whl (12 kB)
+#8 5.350 Collecting package87==1.87.0
+#8 5.350   Downloading package87-1.87.0-py3-none-any.whl (12 kB)
+#8 5.400 Collecting package88==1.88.0
+#8 5.400   Downloading package88-1.88.0-py3-none-any.whl (12 kB)
+#8 5.450 Collecting package89==1.89.0
+#8 5.450   Downloading package89-1.89.0-py3-none-any.whl (12 kB)
+#8 5.500 Collecting package90==1.90.0
+#8 5.500   Downloading package90-1.90.0-py3-none-any.whl (12 kB)
+#8 5.550 Collecting package91==1.91.0
+#8 5.550   Downloading package91-1.91.0-py3-none-any.whl (12 kB)
+#8 5.600 Collecting package92==1.92.0
+#8 5.600   Downloading package92-1.92.0-py3-none-any.whl (12 kB)
+#8 5.650 Collecting package93==1.93.0
+#8 5.650   Downloading package93-1.93.0-py3-none-any.whl (12 kB)
+#8 5.700 Collecting package94==1.94.0
+#8 5.700   Downloading package94-1.94.0-py3-none-any.whl (12 kB)
+#8 5.750 Collecting package95==1.95.0
+#8 5.750   Downloading package95-1.95.0-py3-none-any.whl (12 kB)
+#8 5.800 Collecting package96==1.96.0
+#8 5.800   Downloading package96-1.96.0-py3-none-any.whl (12 kB)
+#8 5.850 Collecting package97==1.97.0
+#8 5.850   Downloading package97-1.97.0-py3-none-any.whl (12 kB)
+#8 5.900 Collecting package98==1.98.0
+#8 5.900   Downloading package98-1.98.0-py3-none-any.whl (12 kB)
+#8 5.950 Collecting package99==1.99.0
+#8 5.950   Downloading package99-1.99.0-py3-none-any.whl (12 kB)
+#8 6.000 Collecting package100==1.100.0
+#8 6.000   Downloading package100-1.100.0-py3-none-any.whl (12 kB)
+#8 6.050 Collecting package101==1.101.0
+#8 6.050   Downloading package101-1.101.0-py3-none-any.whl (12 kB)
+#8 6.100 Collecting package102==1.102.0
+#8 6.100   Downloading package102-1.102.0-py3-none-any.whl (12 kB)
+#8 6.150 Collecting package103==1.103.0
+#8 6.150   Downloading package103-1.103.0-py3-none-any.whl (12 kB)
+#8 6.200 Collecting package104==1.104.0
+#8 6.200   Downloading package104-1.104.0-py3-none-any.whl (12 kB)
+#8 6.250 Collecting package105==1.105.0
+#8 6.250   Downloading package105-1.105.0-py3-none-any.whl (12 kB)
+#8 6.300 Collecting package106==1.106.0
+#8 6.300   Downloading package106-1.106.0-py3-none-any.whl (12 kB)
+#8 6.350 Collecting package107==1.107.0
+#8 6.350   Downloading package107-1.107.0-py3-none-any.whl (12 kB)
+#8 6.400 Collecting package108==1.108.0
+#8 6.400   Downloading package108-1.108.0-py3-none-any.whl (12 kB)
+#8 6.450 Collecting package109==1.109.0
+#8 6.450   Downloading package109-1.109.0-py3-none-any.whl (12 kB)
+#8 6.500 Collecting package110==1.110.0
+#8 6.500   Downloading package110-1.110.0-py3-none-any.whl (12 kB)
+#8 6.550 Collecting package111==1.111.0
+#8 6.550   Downloading package111-1.111.0-py3-none-any.whl (12 kB)
+#8 6.600 Collecting package112==1.112.0
+#8 6.600   Downloading package112-1.112.0-py3-none-any.whl (12 kB)
+#8 6.650 Collecting package113==1.113.0
+#8 6.650   Downloading package113-1.113.0-py3-none-any.whl (12 kB)
+#8 6.700 Collecting package114==1.114.0
+#8 6.700   Downloading package114-1.114.0-py3-none-any.whl (12 kB)
+#8 6.750 Collecting package115==1.115.0
+#8 6.750   Downloading package115-1.115.0-py3-none-any.whl (12 kB)
+#8 6.800 Collecting package116==1.116.0
+#8 6.800   Downloading package116-1.116.0-py3-none-any.whl (12 kB)
+#8 6.850 Collecting package117==1.117.0
+#8 6.850   Downloading package117-1.117.0-py3-none-any.whl (12 kB)
+#8 6.900 Collecting package118==1.118.0
+#8 6.900   Downloading package118-1.118.0-py3-none-any.whl (12 kB)
+#8 6.950 Collecting package119==1.119.0
+#8 6.950   Downloading package119-1.119.0-py3-none-any.whl (12 kB)
+#8 7.000 Collecting package120==1.120.0
+#8 7.000   Downloading package120-1.120.0-py3-none-any.whl (12 kB)
+#8 7.050 Collecting package121==1.121.0
+#8 7.050   Downloading package121-1.121.0-py3-none-any.whl (12 kB)
+#8 7.100 Collecting package122==1.122.0
+#8 7.100   Downloading package122-1.122.0-py3-none-any.whl (12 kB)
+#8 7.150 Collecting package123==1.123.0
+#8 7.150   Downloading package123-1.123.0-py3-none-any.whl (12 kB)
+#8 7.200 Collecting package124==1.124.0
+#8 7.200   Downloading package124-1.124.0-py3-none-any.whl (12 kB)
+#8 7.250 Collecting package125==1.125.0
+#8 7.250   Downloading package125-1.125.0-py3-none-any.whl (12 kB)
+#8 7.300 Collecting package126==1.126.0
+#8 7.300   Downloading package126-1.126.0-py3-none-any.whl (12 kB)
+#8 7.350 Collecting package127==1.127.0
+#8 7.350   Downloading package127-1.127.0-py3-none-any.whl (12 kB)
+#8 7.400 Collecting package128==1.128.0
+#8 7.400   Downloading package128-1.128.0-py3-none-any.whl (12 kB)
+#8 7.450 Collecting package129==1.129.0
+#8 7.450   Downloading package129-1.129.0-py3-none-any.whl (12 kB)
+#8 7.500 Collecting package130==1.130.0
+#8 7.500   Downloading package130-1.130.0-py3-none-any.whl (12 kB)
+#8 7.550 Collecting package131==1.131.0
+#8 7.550   Downloading package131-1.131.0-py3-none-any.whl (12 kB)
+#8 7.600 Collecting package132==1.132.0
+#8 7.600   Downloading package132-1.132.0-py3-none-any.whl (12 kB)
+#8 7.650 Collecting package133==1.133.0
+#8 7.650   Downloading package133-1.133.0-py3-none-any.whl (12 kB)
+#8 7.700 Collecting package134==1.134.0
+#8 7.700   Downloading package134-1.134.0-py3-none-any.whl (12 kB)
+#8 7.750 Collecting package135==1.135.0
+#8 7.750   Downloading package135-1.135.0-py3-none-any.whl (12 kB)
+#8 7.800 Collecting package136==1.136.0
+#8 7.800   Downloading package136-1.136.0-py3-none-any.whl (12 kB)
+#8 7.850 Collecting package137==1.137.0
+#8 7.850   Downloading package137-1.137.0-py3-none-any.whl (12 kB)
+#8 7.900 Collecting package138==1.138.0
+#8 7.900   Downloading package138-1.138.0-py3-none-any.whl (12 kB)
+#8 7.950 Collecting package139==1.139.0
+#8 7.950   Downloading package139-1.139.0-py3-none-any.whl (12 kB)
+#8 8.000 Collecting package140==1.140.0
+#8 8.000   Downloading package140-1.140.0-py3-none-any.whl (12 kB)
+#8 8.050 Collecting package141==1.141.0
+#8 8.050   Downloading package141-1.141.0-py3-none-any.whl (12 kB)
+#8 8.100 Collecting package142==1.142.0
+#8 8.100   Downloading package142-1.142.0-py3-none-any.whl (12 kB)
+#8 8.150 Collecting package143==1.143.0
+#8 8.150   Downloading package143-1.143.0-py3-none-any.whl (12 kB)
+#8 8.200 Collecting package144==1.144.0
+#8 8.200   Downloading package144-1.144.0-py3-none-any.whl (12 kB)
+#8 8.250 Collecting package145==1.145.0
+#8 8.250   Downloading package145-1.145.0-py3-none-any.whl (12 kB)
+#8 8.300 Collecting package146==1.146.0
+#8 8.300   Downloading package146-1.146.0-py3-none-any.whl (12 kB)
+#8 8.350 Collecting package147==1.147.0
+#8 8.350   Downloading package147-1.147.0-py3-none-any.whl (12 kB)
+#8 8.400 Collecting package148==1.148.0
+#8 8.400   Downloading package148-1.148.0-py3-none-any.whl (12 kB)
+#8 8.450 Collecting package149==1.149.0
+#8 8.450   Downloading package149-1.149.0-py3-none-any.whl (12 kB)
+#8 8.500 Collecting package150==1.150.0
+#8 8.500   Downloading package150-1.150.0-py3-none-any.whl (12 kB)
+#8 8.550 Collecting package151==1.151.0
+#8 8.550   Downloading package151-1.151.0-py3-none-any.whl (12 kB)
+#8 8.600 Collecting package152==1.152.0
+#8 8.600   Downloading package152-1.152.0-py3-none-any.whl (12 kB)
+#8 8.650 Collecting package153==1.153.0
+#8 8.650   Downloading package153-1.153.0-py3-none-any.whl (12 kB)
+#8 8.700 Collecting package154==1.154.0
+#8 8.700   Downloading package154-1.154.0-py3-none-any.whl (12 kB)
+#8 8.750 Collecting package155==1.155.0
+#8 8.750   Downloading package155-1.155.0-py3-none-any.whl (12 kB)
+#8 8.800 Collecting package156==1.156.0
+#8 8.800   Downloading package156-1.156.0-py3-none-any.whl (12 kB)
+#8 8.850 Collecting package157==1.157.0
+#8 8.850   Downloading package157-1.157.0-py3-none-any.whl (12 kB)
+#8 8.900 Collecting package158==1.158.0
+#8 8.900   Downloading package158-1.158.0-py3-none-any.whl (12 kB)
+#8 8.950 Collecting package159==1.159.0
+#8 8.950   Downloading package159-1.159.0-py3-none-any.whl (12 kB)
+#8 9.000 Collecting package160==1.160.0
+#8 9.000   Downloading package160-1.160.0-py3-none-any.whl (12 kB)
+#8 9.050 Collecting package161==1.161.0
+#8 9.050   Downloading package161-1.161.0-py3-none-any.whl (12 kB)
+#8 9.100 Collecting package162==1.162.0
+#8 9.100   Downloading package162-1.162.0-py3-none-any.whl (12 kB)
+#8 9.150 Collecting package163==1.163.0
+#8 9.150   Downloading package163-1.163.0-py3-none-any.whl (12 kB)
+#8 9.200 Collecting package164==1.164.0
+#8 9.200   Downloading package164-1.164.0-py3-none-any.whl (12 kB)
+#8 9.250 Collecting package165==1.165.0
+#8 9.250   Downloading package165-1.165.0-py3-none-any.whl (12 kB)
+#8 9.300 Collecting package166==1.166.0
+#8 9.300   Downloading package166-1.166.0-py3-none-any.whl (12 kB)
+#8 9.350 Collecting package167==1.167.0
+#8 9.350   Downloading package167-1.167.0-py3-none-any.whl (12 kB)
+#8 9.400 Collecting package168==1.168.0
+#8 9.400   Downloading package168-1.168.0-py3-none-any.whl (12 kB)
+#8 9.450 Collecting package169==1.169.0
+#8 9.450   Downloading package169-1.169.0-py3-none-any.whl (12 kB)
+#8 9.500 Collecting package170==1.170.0
+#8 9.500   Downloading package170-1.170.0-py3-none-any.whl (12 kB)
+#8 9.550 Collecting package171==1.171.0
+#8 9.550   Downloading package171-1.171.0-py3-none-any.whl (12 kB)
+#8 9.600 Collecting package172==1.172.0
+#8 9.600   Downloading package172-1.172.0-py3-none-any.whl (12 kB)
+#8 9.650 Collecting package173==1.173.0
+#8 9.650   Downloading package173-1.173.0-py3-none-any.whl (12 kB)
+#8 9.700 Collecting package174==1.174.0
+#8 9.700   Downloading package174-1.174.0-py3-none-any.whl (12 kB)
+#8 9.750 Collecting package175==1.175.0
+#8 9.750   Downloading package175-1.175.0-py3-none-any.whl (12 kB)
+#8 9.800 Collecting package176==1.176.0
+#8 9.800   Downloading package176-1.176.0-py3-none-any.whl (12 kB)
+#8 9.850 Collecting package177==1.177.0
+#8 9.850   Downloading package177-1.177.0-py3-none-any.whl (12 kB)
+#8 9.900 Collecting package178==1.178.0
+#8 9.900   Downloading package178-1.178.0-py3-none-any.whl (12 kB)
+#8 9.950 Collecting package179==1.179.0
+#8 9.950   Downloading package179-1.179.0-py3-none-any.whl (12 kB)
+#8 10.000 Collecting package180==1.180.0
+#8 10.000   Downloading package180-1.180.0-py3-none-any.whl (12 kB)
+#8 10.050 Collecting package181==1.181.0
+#8 10.050   Downloading package181-1.181.0-py3-none-any.whl (12 kB)
+#8 10.100 Collecting package182==1.182.0
+#8 10.100   Downloading package182-1.182.0-py3-none-any.whl (12 kB)
+#8 10.150 Collecting package183==1.183.0
+#8 10.150   Downloading package183-1.183.0-py3-none-any.whl (12 kB)
+#8 10.200 Collecting package184==1.184.0
+#8 10.200   Downloading package184-1.184.0-py3-none-any.whl (12 kB)
+#8 10.250 Collecting package185==1.185.0
+#8 10.250   Downloading package185-1.185.0-py3-none-any.whl (12 kB)
+#8 10.300 Collecting package186==1.186.0
+#8 10.300   Downloading package186-1.186.0-py3-none-any.whl (12 kB)
+#8 10.350 Collecting package187==1.187.0
+#8 10.350   Downloading package187-1.187.0-py3-none-any.whl (12 kB)
+#8 10.400 Collecting package188==1.188.0
+#8 10.400   Downloading package188-1.188.0-py3-none-any.whl (12 kB)
+#8 10.450 Collecting package189==1.189.0
+#8 10.450   Downloading package189-1.189.0-py3-none-any.whl (12 kB)
+#8 10.500 Collecting package190==1.190.0
+#8 10.500   Downloading package190-1.190.0-py3-none-any.whl (12 kB)
+#8 10.550 Collecting package191==1.191.0
+#8 10.550   Downloading package191-1.191.0-py3-none-any.whl (12 kB)
+#8 10.600 Collecting package192==1.192.0
+#8 10.600   Downloading package192-1.192.0-py3-none-any.whl (12 kB)
+#8 10.650 Collecting package193==1.193.0
+#8 10.650   Downloading package193-1.193.0-py3-none-any.whl (12 kB)
+#8 10.700 Collecting package194==1.194.0
+#8 10.700   Downloading package194-1.194.0-py3-none-any.whl (12 kB)
+#8 10.750 Collecting package195==1.195.0
+#8 10.750   Downloading package195-1.195.0-py3-none-any.whl (12 kB)
+#8 10.800 Collecting package196==1.196.0
+#8 10.800   Downloading package196-1.196.0-py3-none-any.whl (12 kB)
+#8 10.850 Collecting package197==1.197.0
+#8 10.850   Downloading package197-1.197.0-py3-none-any.whl (12 kB)
+#8 10.900 Collecting package198==1.198.0
+#8 10.900   Downloading package198-1.198.0-py3-none-any.whl (12 kB)
+#8 10.950 Collecting package199==1.199.0
+#8 10.950   Downloading package199-1.199.0-py3-none-any.whl (12 kB)
+#8 12.41 ERROR: Could not find a version that satisfies the requirement torch==9.9.9 (from versions: 2.2.0, 2.3.0, 2.4.1)
+#8 12.41 ERROR: No matching distribution found for torch==9.9.9
+#8 ERROR: process "/bin/sh -c pip install -r requirements.txt" did not complete successfully: exit code: 1
+------
+ > [base 4/4] RUN pip install -r requirements.txt:
+12.41 ERROR: No matching distribution found for torch==9.9.9
+------
+Dockerfile:7
+--------------------
+   5 |     COPY requirements.txt .
+   6 |     
+   7 | >>> RUN pip install -r requirements.txt
+   8 |     COPY . .
+--------------------
+ERROR: failed to solve: process "/bin/sh -c pip install -r requirements.txt" did not complete successfully: exit code: 1

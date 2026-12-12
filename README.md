@@ -1,2 +1,145 @@
 # token-diet-mcp
-an mcp to manage token usage in your local
+
+Local-first MCP server that cuts the tokens Claude Desktop, Claude Code and Cursor spend on
+whole-file reads, raw logs, repeated lookups and re-explained conventions. Runs over stdio,
+stores everything in `~/.tokendiet/state.db`, sends nothing off the machine.
+
+## Layout
+
+```
+token-diet-mcp/
+├── pyproject.toml            # package metadata, deps, console scripts
+├── requirements.txt
+├── README.md
+├── tokendiet/
+│   ├── __init__.py           # __version__
+│   ├── __main__.py           # CLI: mcp | init | stats | mcp-setup
+│   ├── config.py             # Settings from TOKENDIET_* env vars
+│   ├── db.py                 # SQLite: WAL, per-thread connections, schema init, tool_calls logging
+│   ├── schema.sql            # schema v1 for all four modules
+│   ├── tokens.py             # heuristic counter, optional tiktoken
+│   ├── mcp_server.py         # MCPServer + instrumented tool decorator + core tools
+│   ├── setup_clients.py      # config for Claude Desktop / Claude Code / Cursor
+│   ├── memory_hub/
+│   │   ├── store.py          # upsert/search/forget, budgeted working-context digest
+│   │   └── tools.py          # get_working_context, upsert_memory, search_memory, forget_memory
+│   ├── log_distiller/
+│   │   ├── text.py           # ANSI/\r/timestamp cleanup, repeat + frame collapsing
+│   │   ├── detect.py         # weighted signature scoring per format
+│   │   ├── pipelines.py      # python_traceback, pytest, playwright, gradle_java, node_ts, docker_ci, generic_log
+│   │   ├── core.py           # distill(): detect -> extract -> fit to max_lines
+│   │   ├── runner.py         # guarded subprocess runner (allowlist, no shell, timeout)
+│   │   └── tools.py          # distill_log, run_and_distill
+│   ├── context_pruner/
+│   │   ├── languages.py      # grammar registry (lazy, optional per language)
+│   │   ├── symbols.py        # tree-sitter extraction + ast_cache (path + SHA-256 + parser version)
+│   │   ├── skeleton.py       # repo_skeleton tree, read_symbol rendering with minimal imports
+│   │   ├── diff.py           # smart_diff noise filtering
+│   │   └── tools.py          # repo_skeleton, read_symbol, smart_diff
+│   ├── result_cache/
+│   │   ├── embeddings.py     # fastembed (local ONNX) or dependency-free hashing embedder
+│   │   ├── store.py          # exact + semantic lookup, TTL, lazy purge, lookup events
+│   │   └── tools.py          # cache_get, cache_put, cache_stats
+│   ├── dashboard.py          # `stats` CLI + diet_stats tool
+│   └── migrations/           # NNNN_*.sql upgrades for existing state.db files
+└── tests/
+    ├── run_tests.py          # plain-assert runner, no pytest needed
+    ├── _util.py
+    ├── test_config_tokens.py
+    ├── test_db.py
+    ├── test_server.py        # in-memory client + real stdio handshake
+    ├── test_setup_cli.py
+    ├── test_memory_hub.py
+    ├── test_log_distiller.py # runs every fixture, asserts root cause kept and noise dropped
+    ├── test_runner.py        # guardrails, real subprocess, timeout kill
+    ├── test_context_pruner.py
+    ├── test_result_cache.py
+    └── fixtures/             # pytest/tsc/jest/traceback logs from real runs; gradle/maven/playwright/docker/GHA/service hand-built
+```
+
+Module folders appear in their phase. The server imports `tokendiet.<module>.tools` and calls
+`register(server)` for each one present, so adding a module needs no server edits. A module
+whose optional dependency is missing (tree-sitter, fastembed) is skipped with a warning
+instead of taking the whole server down.
+
+## Quick start
+
+```bash
+python3.11 -m venv .venv && source .venv/bin/activate   # 3.11+; sqlite3 must have FTS5
+pip install -e '.[ast,semantic]'          # tree-sitter grammars + fastembed (both optional)
+python -m tokendiet embed-warmup          # one-time ~67 MB model download, so the first cache_get isn't slow
+python -m tokendiet init                  # creates ~/.tokendiet/state.db
+python -m tests.run_tests                 # 63 plain-assert tests
+python -m tokendiet mcp-setup             # print config for all three clients
+python -m tokendiet mcp-setup --client claude-desktop --write   # or install it (backs up first)
+python -m tokendiet stats
+```
+
+## Writing a tool
+
+```python
+from tokendiet.mcp_server import DietResult, TokenDietServer
+
+def register(server: TokenDietServer) -> None:
+    @server.tool("log_distiller")
+    def distill_log(raw_text_or_file_path: str, max_lines: int = 60) -> DietResult:
+        """Docstring becomes the tool description."""
+        raw = ...
+        return DietResult(distilled, baseline_text=raw)
+```
+
+Each call writes a `tool_calls` row (input, output and baseline tokens, duration, error) and
+logs `module.tool out=… baseline=… saved=… (n%)` to stderr. Return a plain `str` when the
+tool makes no savings claim. Raise `ToolError` for messages the model should see.
+
+## Settings
+
+| env var | default | |
+|---|---|---|
+| `TOKENDIET_HOME` | `~/.tokendiet` | state directory |
+| `TOKENDIET_DB` | `$TOKENDIET_HOME/state.db` | |
+| `TOKENDIET_TOKENIZER` | `heuristic` | `tiktoken` needs `pip install -e .[tiktoken]` and downloads cl100k_base once |
+| `TOKENDIET_USD_PER_MTOK` | `3.00` | price used for $ estimates |
+| `TOKENDIET_LOG_LEVEL` | `INFO` | stderr only; stdout is the MCP channel |
+| `TOKENDIET_RUN_ALLOW` | | extra executables `run_and_distill` may launch, comma-separated |
+| `TOKENDIET_RUN_TIMEOUT` | `300` | default `run_and_distill` timeout, seconds |
+| `TOKENDIET_EMBEDDER` | `auto` | `fastembed`, `hashing` (offline, lexical), or `off` (exact tier only) |
+| `TOKENDIET_EMBED_MODEL` | `BAAI/bge-small-en-v1.5` | any fastembed text model |
+| `TOKENDIET_SIMILARITY` | `0.90` | default semantic-hit threshold |
+
+## context_pruner
+
+`repo_skeleton` lists files (git-tracked plus untracked-not-ignored, so `.gitignore` applies) with
+one-line signatures and first docstring lines; private `_names` are hidden unless asked. `read_symbol`
+returns one definition with its enclosing class header and only the imports its body references.
+Parses are cached in `ast_cache` by path + SHA-256 + extractor/grammar version, and identical content
+under another path reuses the parse. `smart_diff` runs `git diff -w --ignore-blank-lines` and lists
+lockfiles, generated/minified/vendored files (including `linguist-generated` in `.gitattributes`),
+binaries and whitespace-only files by name with their +/- counts instead of their content.
+
+## result_cache
+
+`cache_get` tries an exact match on the normalized query first (URLs lose fragments and `utm_*`
+params, query strings are sorted, text is casefolded), then compares a local embedding against live
+entries in the same namespace and model. A hit counts `cost_tokens` as saved: what producing the
+result took (a sub-agent run, a raw page before summarizing), defaulting to the content's own size.
+Every lookup is logged in `cache_events` (exact / semantic / miss) for hit-rate stats. With fastembed
+installed the model loads in a background thread at server start; if it can't load (offline first run)
+the cache falls back to the hashing embedder, which matches reworded queries that share most words but
+not synonyms.
+
+## run_and_distill guardrails
+
+No shell (pipes, `&&`, redirection are rejected, not passed through). The executable must be on an
+allowlist of build/test/lint tools, and general-purpose ones are pinned to safe subcommands
+(`python -m pytest`, `npm test|run`, `go test|build|vet`, `docker build`…). `./gradlew`-style paths
+must sit inside `cwd`. Timeout kills the whole process group; output is captured to a temp file and
+capped at 16 MB. Every attempt, allowed or denied, lands in `command_runs`. The tool is annotated
+destructive, so clients ask before each call. This blocks casual `rm`/`curl`/`git push`; it is not a
+sandbox, since `npm run x` and `make` run whatever the project defines.
+
+`distill_log` only claims token savings when given a file path: text pasted into the call was already
+paid for when the model wrote it.
+
+Neither counter is Claude's tokenizer. Savings are reported as baseline minus output measured
+with the same counter, so the ratio holds even where absolute counts drift.

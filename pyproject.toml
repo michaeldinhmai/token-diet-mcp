@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "token-diet-mcp"
+version = "0.1.0"
+description = "Local-first MCP server that cuts LLM token use with deterministic pruning, caching, memory and log distillation."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Michael" }]
+keywords = ["mcp", "llm", "tokens", "claude", "cursor"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    # mcp 2.x renamed FastMCP to MCPServer (mcp.server.mcpserver). Pin the major.
+    "mcp>=2.3,<3",
+]
+
+[project.optional-dependencies]
+# Exact BPE counting (cl100k_base). Downloads the encoding once into
+# ~/.tokendiet/tiktoken on first use; the heuristic counter needs nothing.
+tiktoken = ["tiktoken>=0.12"]
+# result_cache semantic tier with a real sentence-embedding model (ONNX, CPU).
+# Without it the cache falls back to a dependency-free hashing embedder.
+semantic = ["fastembed>=0.5"]
+# context_pruner symbol extraction (repo_skeleton, read_symbol). smart_diff needs only git.
+ast = [
+    "tree-sitter>=0.24,<0.28",
+    "tree-sitter-python>=0.23",
+    "tree-sitter-javascript>=0.23",
+    "tree-sitter-typescript>=0.23",
+    "tree-sitter-java>=0.23",
+    "tree-sitter-go>=0.23",
+    "tree-sitter-rust>=0.23",
+]
+
+[project.scripts]
+tokendiet = "tokendiet.__main__:main"
+token-diet-mcp = "tokendiet.__main__:mcp_entry"
+
+[tool.hatch.build.targets.wheel]
+packages = ["tokendiet"]
+
+[tool.hatch.build.targets.sdist]
+include = ["tokendiet", "tests", "README.md", "requirements.txt"]
+
+[tool.ruff]
+extend-exclude = ["tests/fixtures"]

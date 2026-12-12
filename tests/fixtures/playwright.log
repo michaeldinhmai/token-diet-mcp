@@ -1,0 +1,66 @@
+
+Running 24 tests using 4 workers
+
+  ✓  1 [chromium] › tests/nav.spec.ts:10:5 › nav item 0 (629ms)
+  ✓  2 [chromium] › tests/nav.spec.ts:11:5 › nav item 1 (747ms)
+  ✓  3 [chromium] › tests/nav.spec.ts:12:5 › nav item 2 (578ms)
+  ✓  4 [chromium] › tests/nav.spec.ts:13:5 › nav item 3 (824ms)
+  ✓  5 [chromium] › tests/nav.spec.ts:14:5 › nav item 4 (779ms)
+  ✓  6 [chromium] › tests/nav.spec.ts:15:5 › nav item 5 (526ms)
+  ✓  7 [chromium] › tests/nav.spec.ts:16:5 › nav item 6 (328ms)
+  ✓  8 [chromium] › tests/nav.spec.ts:17:5 › nav item 7 (727ms)
+  ✓  9 [chromium] › tests/nav.spec.ts:18:5 › nav item 8 (832ms)
+  ✓  10 [chromium] › tests/nav.spec.ts:19:5 › nav item 9 (870ms)
+  ✓  11 [chromium] › tests/nav.spec.ts:20:5 › nav item 10 (892ms)
+  ✓  12 [chromium] › tests/nav.spec.ts:21:5 › nav item 11 (255ms)
+  ✓  13 [chromium] › tests/nav.spec.ts:22:5 › nav item 12 (667ms)
+  ✓  14 [chromium] › tests/nav.spec.ts:23:5 › nav item 13 (896ms)
+  ✓  15 [chromium] › tests/nav.spec.ts:24:5 › nav item 14 (772ms)
+  ✓  16 [chromium] › tests/nav.spec.ts:25:5 › nav item 15 (601ms)
+  ✓  17 [chromium] › tests/nav.spec.ts:26:5 › nav item 16 (607ms)
+  ✓  18 [chromium] › tests/nav.spec.ts:27:5 › nav item 17 (608ms)
+  ✓  19 [chromium] › tests/nav.spec.ts:28:5 › nav item 18 (603ms)
+  ✓  20 [chromium] › tests/nav.spec.ts:29:5 › nav item 19 (306ms)
+  ✓  21 [chromium] › tests/nav.spec.ts:30:5 › nav item 20 (693ms)
+  ✓  22 [chromium] › tests/nav.spec.ts:31:5 › nav item 21 (849ms)
+  ✘  23 [chromium] › tests/checkout.spec.ts:14:7 › checkout › applies coupon (5.1s)
+  ✘  24 [chromium] › tests/checkout.spec.ts:14:7 › checkout › applies coupon (retry #1) (5.0s)
+
+  1) [chromium] › tests/checkout.spec.ts:14:7 › checkout › applies coupon ─────────────────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('order-total')
+    Expected string: "$90.00"
+    Received string: "$100.00"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('order-total')
+        9 × locator resolved to <span data-testid="order-total">$100.00</span>
+          - unexpected value "$100.00"
+
+      18 |     await page.getByRole('button', { name: 'Apply' }).click();
+      19 |
+    > 20 |     await expect(page.getByTestId('order-total')).toHaveText('$90.00');
+         |                                                    ^
+      21 |   });
+
+        at /home/dev/web/tests/checkout.spec.ts:20:52
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────
+    test-results/checkout-applies-coupon-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('order-total')
+    Expected string: "$90.00"
+    Received string: "$100.00"
+
+  1 failed
+    [chromium] › tests/checkout.spec.ts:14:7 › checkout › applies coupon ──────────
+  23 passed (41.2s)

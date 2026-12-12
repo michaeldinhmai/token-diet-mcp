@@ -1,0 +1,190 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/fx
+plugins: anyio-4.16.0
+collected 9 items
+
+test_sample.py .FFFFFFFF                                                 [100%]
+
+=================================== FAILURES ===================================
+________________________________ test_param[0] _________________________________
+
+n = 0
+
+    @pytest.mark.parametrize("n", range(6))
+    def test_param(n):
+        data = {"total": n * 10, "items": list(range(n))}
+>       assert data["total"] == 999, "total mismatch"
+E       AssertionError: total mismatch
+E       assert 0 == 999
+
+test_sample.py:12: AssertionError
+________________________________ test_param[1] _________________________________
+
+n = 1
+
+    @pytest.mark.parametrize("n", range(6))
+    def test_param(n):
+        data = {"total": n * 10, "items": list(range(n))}
+>       assert data["total"] == 999, "total mismatch"
+E       AssertionError: total mismatch
+E       assert 10 == 999
+
+test_sample.py:12: AssertionError
+________________________________ test_param[2] _________________________________
+
+n = 2
+
+    @pytest.mark.parametrize("n", range(6))
+    def test_param(n):
+        data = {"total": n * 10, "items": list(range(n))}
+>       assert data["total"] == 999, "total mismatch"
+E       AssertionError: total mismatch
+E       assert 20 == 999
+
+test_sample.py:12: AssertionError
+________________________________ test_param[3] _________________________________
+
+n = 3
+
+    @pytest.mark.parametrize("n", range(6))
+    def test_param(n):
+        data = {"total": n * 10, "items": list(range(n))}
+>       assert data["total"] == 999, "total mismatch"
+E       AssertionError: total mismatch
+E       assert 30 == 999
+
+test_sample.py:12: AssertionError
+________________________________ test_param[4] _________________________________
+
+n = 4
+
+    @pytest.mark.parametrize("n", range(6))
+    def test_param(n):
+        data = {"total": n * 10, "items": list(range(n))}
+>       assert data["total"] == 999, "total mismatch"
+E       AssertionError: total mismatch
+E       assert 40 == 999
+
+test_sample.py:12: AssertionError
+________________________________ test_param[5] _________________________________
+
+n = 5
+
+    @pytest.mark.parametrize("n", range(6))
+    def test_param(n):
+        data = {"total": n * 10, "items": list(range(n))}
+>       assert data["total"] == 999, "total mismatch"
+E       AssertionError: total mismatch
+E       assert 50 == 999
+
+test_sample.py:12: AssertionError
+__________________________________ test_json ___________________________________
+
+    def test_json():
+>       parse("{bad json")
+
+test_sample.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_sample.py:4: in parse
+    return json.loads(s)
+           ^^^^^^^^^^^^^
+/usr/local/lib/python3.13/json/__init__.py:352: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/json/decoder.py:345: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7fb6b6031940>, s = '{bad json'
+idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+>           obj, end = self.scan_once(s, idx)
+                       ^^^^^^^^^^^^^^^^^^^^^^
+E           json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+
+/usr/local/lib/python3.13/json/decoder.py:361: JSONDecodeError
+__________________________________ test_print __________________________________
+
+    def test_print():
+        print("lots of captured output\n" * 50)
+>       assert [1, 2, 3] == [1, 2, 4]
+E       assert [1, 2, 3] == [1, 2, 4]
+E         
+E         At index 2 diff: 3 != 4
+E         Use -v to get more diff
+
+test_sample.py:19: AssertionError
+----------------------------- Captured stdout call -----------------------------
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+lots of captured output
+
+=========================== short test summary info ============================
+FAILED test_sample.py::test_param[0] - AssertionError: total mismatch
+FAILED test_sample.py::test_param[1] - AssertionError: total mismatch
+FAILED test_sample.py::test_param[2] - AssertionError: total mismatch
+FAILED test_sample.py::test_param[3] - AssertionError: total mismatch
+FAILED test_sample.py::test_param[4] - AssertionError: total mismatch
+FAILED test_sample.py::test_param[5] - AssertionError: total mismatch
+FAILED test_sample.py::test_json - json.decoder.JSONDecodeError: Expecting pr...
+FAILED test_sample.py::test_print - assert [1, 2, 3] == [1, 2, 4]
+========================= 8 failed, 1 passed in 0.04s ==========================

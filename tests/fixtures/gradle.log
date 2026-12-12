@@ -1,0 +1,147 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+> Task :core:classes UP-TO-DATE
+> Task :core:processResources
+> Task :core:jar
+> Task :core:compileJava UP-TO-DATE
+> Task :core:compileJava
+> Task :core:compileJava
+> Task :core:classes UP-TO-DATE
+> Task :core:compileJava
+> Task :core:processResources
+> Task :core:compileJava UP-TO-DATE
+> Task :core:compileJava
+> Task :core:jar
+> Task :core:jar UP-TO-DATE
+> Task :core:compileJava
+> Task :core:processResources
+> Task :core:compileJava UP-TO-DATE
+> Task :core:jar
+> Task :core:compileJava
+> Task :core:compileJava UP-TO-DATE
+> Task :core:processResources
+> Task :core:compileJava
+> Task :core:jar UP-TO-DATE
+> Task :core:compileJava
+> Task :core:processResources
+> Task :core:compileJava UP-TO-DATE
+> Task :core:processResources
+> Task :core:classes
+> Task :core:jar UP-TO-DATE
+> Task :core:processResources
+> Task :core:compileJava
+> Task :core:classes UP-TO-DATE
+> Task :core:processResources
+> Task :core:compileJava
+> Task :core:processResources UP-TO-DATE
+> Task :core:classes
+> Task :core:compileJava
+> Task :core:compileJava UP-TO-DATE
+> Task :core:compileJava
+> Task :core:processResources
+> Task :core:jar UP-TO-DATE
+> Task :core:jar
+> Task :core:classes
+> Task :core:jar UP-TO-DATE
+> Task :core:jar
+> Task :core:classes
+> Task :core:classes UP-TO-DATE
+> Task :core:processResources
+> Task :core:processResources
+> Task :core:processResources UP-TO-DATE
+> Task :core:compileJava
+> Task :core:classes
+> Task :core:jar UP-TO-DATE
+> Task :core:classes
+> Task :core:jar
+> Task :core:classes UP-TO-DATE
+> Task :core:compileJava
+> Task :core:compileJava
+> Task :core:jar UP-TO-DATE
+> Task :core:processResources
+> Task :core:classes
+> Task :core:processResources UP-TO-DATE
+> Task :core:jar
+> Task :core:jar
+> Task :core:compileJava UP-TO-DATE
+> Task :core:compileJava
+> Task :core:classes
+> Task :core:classes UP-TO-DATE
+> Task :core:classes
+> Task :core:jar
+> Task :core:jar UP-TO-DATE
+> Task :core:compileJava
+> Task :core:compileJava
+> Task :core:classes UP-TO-DATE
+> Task :core:jar
+> Task :core:compileJava
+> Task :core:compileJava UP-TO-DATE
+> Task :core:classes
+> Task :core:jar
+> Task :core:classes UP-TO-DATE
+> Task :core:jar
+> Task :core:classes
+> Task :core:compileJava UP-TO-DATE
+> Task :core:jar
+> Task :core:classes
+> Task :core:processResources UP-TO-DATE
+> Task :core:compileJava
+> Task :core:jar
+> Task :core:compileJava UP-TO-DATE
+> Task :core:processResources
+> Task :core:classes
+> Task :core:processResources UP-TO-DATE
+> Task :core:processResources
+> Task :core:jar
+> Task :core:jar UP-TO-DATE
+> Task :core:jar
+> Task :core:compileJava
+> Task :core:processResources UP-TO-DATE
+> Task :core:jar
+> Task :core:jar
+> Task :core:classes UP-TO-DATE
+> Task :core:processResources
+> Task :core:jar
+> Task :core:classes UP-TO-DATE
+> Task :core:jar
+> Task :core:classes
+> Task :core:jar UP-TO-DATE
+> Task :core:processResources
+> Task :core:processResources
+> Task :core:compileJava UP-TO-DATE
+> Task :core:processResources
+> Task :core:processResources
+> Task :core:processResources UP-TO-DATE
+> Task :core:processResources
+> Task :core:compileJava
+> Task :core:jar UP-TO-DATE
+> Task :core:processResources
+> Task :core:classes
+> Task :core:classes UP-TO-DATE
+> Task :core:compileJava
+> Task :core:processResources
+> Task :app:compileJava
+/home/dev/shop/app/src/main/java/com/acme/shop/OrderService.java:42: error: cannot find symbol
+        return repo.findByCustomerId(customerId).stream().map(OrderDto::from).toList();
+                    ^
+  symbol:   method findByCustomerId(long)
+  location: variable repo of type OrderRepository
+/home/dev/shop/app/src/main/java/com/acme/shop/OrderService.java:57: error: incompatible types: String cannot be converted to long
+        long id = request.getId();
+                                ^
+Note: Some input files use unchecked or unsafe operations.
+2 errors
+
+> Task :app:compileJava FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileJava'.
+> Compilation failed; see the compiler error output for details.
+
+* Try:
+> Run with --info option to get more log output.
+> Run with --scan to get full insights.
+
+BUILD FAILED in 14s
+23 actionable tasks: 5 executed, 18 up-to-date

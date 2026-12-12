@@ -1,0 +1,67 @@
+FAIL ./sum.test.js
+  ✕ adds (2 ms)
+  ✕ obj (2 ms)
+  ✕ throws
+  ✓ fine
+
+  ● adds
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 4
+    Received: 3
+
+      1 | const lib = require('./lib');
+    > 2 | test('adds', () => { expect(lib.add(1, 2)).toBe(4); });
+        |                                            ^
+      3 | test('obj', () => { expect(lib.obj()).toEqual({a: 1, b: [1, 2]}); });
+      4 | test('throws', () => { lib.boom(); });
+      5 | test('fine', () => { expect(1).toBe(1); });
+
+      at Object.toBe (sum.test.js:2:44)
+
+  ● obj
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "a": 1,
+        "b": Array [
+          1,
+    -     2,
+    +     3,
+        ],
+      }
+
+      1 | const lib = require('./lib');
+      2 | test('adds', () => { expect(lib.add(1, 2)).toBe(4); });
+    > 3 | test('obj', () => { expect(lib.obj()).toEqual({a: 1, b: [1, 2]}); });
+        |                                       ^
+      4 | test('throws', () => { lib.boom(); });
+      5 | test('fine', () => { expect(1).toBe(1); });
+      6 |
+
+      at Object.toEqual (sum.test.js:3:39)
+
+  ● throws
+
+    SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+        at JSON.parse (<anonymous>)
+
+      1 | exports.add = (a, b) => a + b;
+      2 | exports.obj = () => ({a: 1, b: [1, 3]});
+    > 3 | exports.boom = () => { JSON.parse("{bad"); };
+        |                             ^
+      4 |
+
+      at Object.parse [as boom] (lib.js:3:29)
+      at Object.boom (sum.test.js:4:28)
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 1 passed, 4 total
+Snapshots:   0 total
+Time:        0.188 s
+Ran all test suites.

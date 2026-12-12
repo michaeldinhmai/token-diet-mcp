@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.DS_Store
+# local state (normally ~/.tokendiet, but TOKENDIET_HOME may point here)
+.tokendiet/
+*.db
+*.db-wal
+*.db-shm

@@ -1,0 +1,18 @@
+# Runtime (Phase 1). Install the package itself with: pip install -e .
+mcp>=2.3,<3
+
+# Optional: exact BPE token counts instead of the built-in heuristic.
+# Enable with TOKENDIET_TOKENIZER=tiktoken
+# tiktoken>=0.12
+
+# Phase 3 context_pruner (or: pip install -e .[ast])
+tree-sitter>=0.24,<0.28
+tree-sitter-python>=0.23
+tree-sitter-javascript>=0.23
+tree-sitter-typescript>=0.23
+tree-sitter-java>=0.23
+tree-sitter-go>=0.23
+tree-sitter-rust>=0.23
+
+# Phase 4 semantic cache with a real embedding model (or: pip install -e .[semantic])
+# fastembed>=0.5

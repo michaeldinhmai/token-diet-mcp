@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: tests (py${{ matrix.python }}, ${{ matrix.install }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.11", "3.13"]
+        install: [core, all-extras]
+        include:
+          # One macOS run: Claude Desktop users are mostly on macOS, and the
+          # sqlite3/FTS5 + process-group code paths differ there.
+          - os: macos-latest
+            python: "3.13"
+            install: all-extras
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install (${{ matrix.install }})
+        run: |
+          python -m pip install --upgrade pip
+          if [ "${{ matrix.install }}" = "core" ]; then
+            pip install -e .
+          else
+            pip install -e '.[ast,semantic,tiktoken]'
+          fi
+      - name: Check sqlite3 has FTS5
+        run: python -c "import sqlite3; c=sqlite3.connect(':memory:'); c.execute('create virtual table t using fts5(x)'); print('sqlite', sqlite3.sqlite_version)"
+      - name: Run tests
+        env:
+          # Keep CI offline-equivalent: no embedding-model download during tests.
+          TOKENDIET_EMBEDDER: hashing
+        run: python -m tests.run_tests
+      - name: CLI smoke test
+        env:
+          TOKENDIET_HOME: ${{ runner.temp }}/tokendiet
+          TOKENDIET_EMBEDDER: hashing
+        run: |
+          python -m tokendiet --version
+          python -m tokendiet init
+          python -m tokendiet stats
+          python -m tokendiet mcp-setup --client cursor
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/ruff-action@v3
+        with:
+          args: check --select F,E9,B --ignore B904

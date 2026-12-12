@@ -1,0 +1,390 @@
+2026-12-10T14:02:01.0001013Z ##[group]Run actions/checkout@v4
+2026-12-10T14:02:02.0002026Z Syncing repository: acme/app (0)
+2026-12-10T14:02:03.0003039Z Syncing repository: acme/app (1)
+2026-12-10T14:02:04.0004052Z Syncing repository: acme/app (2)
+2026-12-10T14:02:05.0005065Z Syncing repository: acme/app (3)
+2026-12-10T14:02:06.0006078Z Syncing repository: acme/app (4)
+2026-12-10T14:02:07.0007091Z Syncing repository: acme/app (5)
+2026-12-10T14:02:08.0008104Z Syncing repository: acme/app (6)
+2026-12-10T14:02:09.0009117Z Syncing repository: acme/app (7)
+2026-12-10T14:02:10.0010130Z Syncing repository: acme/app (8)
+2026-12-10T14:02:11.0011143Z Syncing repository: acme/app (9)
+2026-12-10T14:02:12.0012156Z Syncing repository: acme/app (10)
+2026-12-10T14:02:13.0013169Z Syncing repository: acme/app (11)
+2026-12-10T14:02:14.0014182Z Syncing repository: acme/app (12)
+2026-12-10T14:02:15.0015195Z Syncing repository: acme/app (13)
+2026-12-10T14:02:16.0016208Z Syncing repository: acme/app (14)
+2026-12-10T14:02:17.0017221Z Syncing repository: acme/app (15)
+2026-12-10T14:02:18.0018234Z Syncing repository: acme/app (16)
+2026-12-10T14:02:19.0019247Z Syncing repository: acme/app (17)
+2026-12-10T14:02:20.0020260Z Syncing repository: acme/app (18)
+2026-12-10T14:02:21.0021273Z Syncing repository: acme/app (19)
+2026-12-10T14:02:22.0022286Z Syncing repository: acme/app (20)
+2026-12-10T14:02:23.0023299Z Syncing repository: acme/app (21)
+2026-12-10T14:02:24.0024312Z Syncing repository: acme/app (22)
+2026-12-10T14:02:25.0025325Z Syncing repository: acme/app (23)
+2026-12-10T14:02:26.0026338Z Syncing repository: acme/app (24)
+2026-12-10T14:02:27.0027351Z Syncing repository: acme/app (25)
+2026-12-10T14:02:28.0028364Z Syncing repository: acme/app (26)
+2026-12-10T14:02:29.0029377Z Syncing repository: acme/app (27)
+2026-12-10T14:02:30.0030390Z Syncing repository: acme/app (28)
+2026-12-10T14:02:31.0031403Z Syncing repository: acme/app (29)
+2026-12-10T14:02:32.0032416Z Syncing repository: acme/app (30)
+2026-12-10T14:02:33.0033429Z Syncing repository: acme/app (31)
+2026-12-10T14:02:34.0034442Z Syncing repository: acme/app (32)
+2026-12-10T14:02:35.0035455Z Syncing repository: acme/app (33)
+2026-12-10T14:02:36.0036468Z Syncing repository: acme/app (34)
+2026-12-10T14:02:37.0037481Z Syncing repository: acme/app (35)
+2026-12-10T14:02:38.0038494Z Syncing repository: acme/app (36)
+2026-12-10T14:02:39.0039507Z Syncing repository: acme/app (37)
+2026-12-10T14:02:40.0040520Z Syncing repository: acme/app (38)
+2026-12-10T14:02:41.0041533Z Syncing repository: acme/app (39)
+2026-12-10T14:02:42.0042546Z ##[endgroup]
+2026-12-10T14:02:43.0043559Z ##[group]Run pip install -e .[dev]
+2026-12-10T14:02:44.0044572Z pip install -e .[dev]
+2026-12-10T14:02:45.0045585Z ##[endgroup]
+2026-12-10T14:02:46.0046598Z Requirement already satisfied: dep0 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:47.0047611Z Requirement already satisfied: dep1 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:48.0048624Z Requirement already satisfied: dep2 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:49.0049637Z Requirement already satisfied: dep3 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:50.0050650Z Requirement already satisfied: dep4 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:51.0051663Z Requirement already satisfied: dep5 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:52.0052676Z Requirement already satisfied: dep6 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:53.0053689Z Requirement already satisfied: dep7 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:54.0054702Z Requirement already satisfied: dep8 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:55.0055715Z Requirement already satisfied: dep9 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:56.0056728Z Requirement already satisfied: dep10 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:57.0057741Z Requirement already satisfied: dep11 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:58.0058754Z Requirement already satisfied: dep12 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:59.0059767Z Requirement already satisfied: dep13 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:00.0060780Z Requirement already satisfied: dep14 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:01.0061793Z Requirement already satisfied: dep15 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:02.0062806Z Requirement already satisfied: dep16 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:03.0063819Z Requirement already satisfied: dep17 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:04.0064832Z Requirement already satisfied: dep18 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:05.0065845Z Requirement already satisfied: dep19 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:06.0066858Z Requirement already satisfied: dep20 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:07.0067871Z Requirement already satisfied: dep21 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:08.0068884Z Requirement already satisfied: dep22 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:09.0069897Z Requirement already satisfied: dep23 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:10.0070910Z Requirement already satisfied: dep24 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:11.0071923Z Requirement already satisfied: dep25 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:12.0072936Z Requirement already satisfied: dep26 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:13.0073949Z Requirement already satisfied: dep27 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:14.0074962Z Requirement already satisfied: dep28 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:15.0075975Z Requirement already satisfied: dep29 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:16.0076988Z Requirement already satisfied: dep30 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:17.0078001Z Requirement already satisfied: dep31 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:18.0079014Z Requirement already satisfied: dep32 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:19.0080027Z Requirement already satisfied: dep33 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:20.0081040Z Requirement already satisfied: dep34 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:21.0082053Z Requirement already satisfied: dep35 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:22.0083066Z Requirement already satisfied: dep36 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:23.0084079Z Requirement already satisfied: dep37 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:24.0085092Z Requirement already satisfied: dep38 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:25.0086105Z Requirement already satisfied: dep39 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:26.0087118Z Requirement already satisfied: dep40 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:27.0088131Z Requirement already satisfied: dep41 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:28.0089144Z Requirement already satisfied: dep42 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:29.0090157Z Requirement already satisfied: dep43 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:30.0091170Z Requirement already satisfied: dep44 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:31.0092183Z Requirement already satisfied: dep45 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:32.0093196Z Requirement already satisfied: dep46 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:33.0094209Z Requirement already satisfied: dep47 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:34.0095222Z Requirement already satisfied: dep48 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:35.0096235Z Requirement already satisfied: dep49 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:36.0097248Z Requirement already satisfied: dep50 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:37.0098261Z Requirement already satisfied: dep51 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:38.0099274Z Requirement already satisfied: dep52 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:39.0100287Z Requirement already satisfied: dep53 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:40.0101300Z Requirement already satisfied: dep54 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:41.0102313Z Requirement already satisfied: dep55 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:42.0103326Z Requirement already satisfied: dep56 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:43.0104339Z Requirement already satisfied: dep57 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:44.0105352Z Requirement already satisfied: dep58 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:45.0106365Z Requirement already satisfied: dep59 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:46.0107378Z Requirement already satisfied: dep60 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:47.0108391Z Requirement already satisfied: dep61 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:48.0109404Z Requirement already satisfied: dep62 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:49.0110417Z Requirement already satisfied: dep63 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:50.0111430Z Requirement already satisfied: dep64 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:51.0112443Z Requirement already satisfied: dep65 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:52.0113456Z Requirement already satisfied: dep66 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:53.0114469Z Requirement already satisfied: dep67 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:54.0115482Z Requirement already satisfied: dep68 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:55.0116495Z Requirement already satisfied: dep69 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:56.0117508Z Requirement already satisfied: dep70 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:57.0118521Z Requirement already satisfied: dep71 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:58.0119534Z Requirement already satisfied: dep72 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:59.0120547Z Requirement already satisfied: dep73 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:00.0121560Z Requirement already satisfied: dep74 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:01.0122573Z Requirement already satisfied: dep75 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:02.0123586Z Requirement already satisfied: dep76 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:03.0124599Z Requirement already satisfied: dep77 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:04.0125612Z Requirement already satisfied: dep78 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:05.0126625Z Requirement already satisfied: dep79 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:06.0127638Z Requirement already satisfied: dep80 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:07.0128651Z Requirement already satisfied: dep81 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:08.0129664Z Requirement already satisfied: dep82 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:09.0130677Z Requirement already satisfied: dep83 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:10.0131690Z Requirement already satisfied: dep84 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:11.0132703Z Requirement already satisfied: dep85 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:12.0133716Z Requirement already satisfied: dep86 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:13.0134729Z Requirement already satisfied: dep87 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:14.0135742Z Requirement already satisfied: dep88 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:15.0136755Z Requirement already satisfied: dep89 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:16.0137768Z Requirement already satisfied: dep90 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:17.0138781Z Requirement already satisfied: dep91 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:18.0139794Z Requirement already satisfied: dep92 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:19.0140807Z Requirement already satisfied: dep93 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:20.0141820Z Requirement already satisfied: dep94 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:21.0142833Z Requirement already satisfied: dep95 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:22.0143846Z Requirement already satisfied: dep96 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:23.0144859Z Requirement already satisfied: dep97 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:24.0145872Z Requirement already satisfied: dep98 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:25.0146885Z Requirement already satisfied: dep99 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:26.0147898Z Requirement already satisfied: dep100 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:27.0148911Z Requirement already satisfied: dep101 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:28.0149924Z Requirement already satisfied: dep102 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:29.0150937Z Requirement already satisfied: dep103 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:30.0151950Z Requirement already satisfied: dep104 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:31.0152963Z Requirement already satisfied: dep105 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:32.0153976Z Requirement already satisfied: dep106 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:33.0154989Z Requirement already satisfied: dep107 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:34.0156002Z Requirement already satisfied: dep108 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:35.0157015Z Requirement already satisfied: dep109 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:36.0158028Z Requirement already satisfied: dep110 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:37.0159041Z Requirement already satisfied: dep111 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:38.0160054Z Requirement already satisfied: dep112 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:39.0161067Z Requirement already satisfied: dep113 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:40.0162080Z Requirement already satisfied: dep114 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:41.0163093Z Requirement already satisfied: dep115 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:42.0164106Z Requirement already satisfied: dep116 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:43.0165119Z Requirement already satisfied: dep117 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:44.0166132Z Requirement already satisfied: dep118 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:45.0167145Z Requirement already satisfied: dep119 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:46.0168158Z Requirement already satisfied: dep120 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:47.0169171Z Requirement already satisfied: dep121 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:48.0170184Z Requirement already satisfied: dep122 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:49.0171197Z Requirement already satisfied: dep123 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:50.0172210Z Requirement already satisfied: dep124 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:51.0173223Z Requirement already satisfied: dep125 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:52.0174236Z Requirement already satisfied: dep126 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:53.0175249Z Requirement already satisfied: dep127 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:54.0176262Z Requirement already satisfied: dep128 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:55.0177275Z Requirement already satisfied: dep129 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:56.0178288Z Requirement already satisfied: dep130 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:57.0179301Z Requirement already satisfied: dep131 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:58.0180314Z Requirement already satisfied: dep132 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:59.0181327Z Requirement already satisfied: dep133 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:00.0182340Z Requirement already satisfied: dep134 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:01.0183353Z Requirement already satisfied: dep135 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:02.0184366Z Requirement already satisfied: dep136 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:03.0185379Z Requirement already satisfied: dep137 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:04.0186392Z Requirement already satisfied: dep138 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:05.0187405Z Requirement already satisfied: dep139 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:06.0188418Z Requirement already satisfied: dep140 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:07.0189431Z Requirement already satisfied: dep141 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:08.0190444Z Requirement already satisfied: dep142 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:09.0191457Z Requirement already satisfied: dep143 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:10.0192470Z Requirement already satisfied: dep144 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:11.0193483Z Requirement already satisfied: dep145 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:12.0194496Z Requirement already satisfied: dep146 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:13.0195509Z Requirement already satisfied: dep147 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:14.0196522Z Requirement already satisfied: dep148 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:15.0197535Z Requirement already satisfied: dep149 in /opt/hostedtoolcache/Python/3.12/lib/python3.12/site-packages
+2026-12-10T14:02:16.0198548Z ##[group]Run python -m pytest
+2026-12-10T14:02:17.0199561Z python -m pytest
+2026-12-10T14:02:18.0200574Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:02:19.0201587Z ##[endgroup]
+2026-12-10T14:02:20.0202600Z ============================= test session starts ==============================
+2026-12-10T14:02:21.0203613Z platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+2026-12-10T14:02:22.0204626Z rootdir: /tmp/fx
+2026-12-10T14:02:23.0205639Z plugins: anyio-4.16.0
+2026-12-10T14:02:24.0206652Z collected 9 items
+2026-12-10T14:02:25.0207665Z 
+2026-12-10T14:02:26.0208678Z test_sample.py .FFFFFFFF                                                 [100%]
+2026-12-10T14:02:27.0209691Z 
+2026-12-10T14:02:28.0210704Z =================================== FAILURES ===================================
+2026-12-10T14:02:29.0211717Z ________________________________ test_param[0] _________________________________
+2026-12-10T14:02:30.0212730Z 
+2026-12-10T14:02:31.0213743Z n = 0
+2026-12-10T14:02:32.0214756Z 
+2026-12-10T14:02:33.0215769Z     @pytest.mark.parametrize("n", range(6))
+2026-12-10T14:02:34.0216782Z     def test_param(n):
+2026-12-10T14:02:35.0217795Z         data = {"total": n * 10, "items": list(range(n))}
+2026-12-10T14:02:36.0218808Z >       assert data["total"] == 999, "total mismatch"
+2026-12-10T14:02:37.0219821Z E       AssertionError: total mismatch
+2026-12-10T14:02:38.0220834Z E       assert 0 == 999
+2026-12-10T14:02:39.0221847Z 
+2026-12-10T14:02:40.0222860Z test_sample.py:12: AssertionError
+2026-12-10T14:02:41.0223873Z ________________________________ test_param[1] _________________________________
+2026-12-10T14:02:42.0224886Z 
+2026-12-10T14:02:43.0225899Z n = 1
+2026-12-10T14:02:44.0226912Z 
+2026-12-10T14:02:45.0227925Z     @pytest.mark.parametrize("n", range(6))
+2026-12-10T14:02:46.0228938Z     def test_param(n):
+2026-12-10T14:02:47.0229951Z         data = {"total": n * 10, "items": list(range(n))}
+2026-12-10T14:02:48.0230964Z >       assert data["total"] == 999, "total mismatch"
+2026-12-10T14:02:49.0231977Z E       AssertionError: total mismatch
+2026-12-10T14:02:50.0232990Z E       assert 10 == 999
+2026-12-10T14:02:51.0234003Z 
+2026-12-10T14:02:52.0235016Z test_sample.py:12: AssertionError
+2026-12-10T14:02:53.0236029Z ________________________________ test_param[2] _________________________________
+2026-12-10T14:02:54.0237042Z 
+2026-12-10T14:02:55.0238055Z n = 2
+2026-12-10T14:02:56.0239068Z 
+2026-12-10T14:02:57.0240081Z     @pytest.mark.parametrize("n", range(6))
+2026-12-10T14:02:58.0241094Z     def test_param(n):
+2026-12-10T14:02:59.0242107Z         data = {"total": n * 10, "items": list(range(n))}
+2026-12-10T14:02:00.0243120Z >       assert data["total"] == 999, "total mismatch"
+2026-12-10T14:02:01.0244133Z E       AssertionError: total mismatch
+2026-12-10T14:02:02.0245146Z E       assert 20 == 999
+2026-12-10T14:02:03.0246159Z 
+2026-12-10T14:02:04.0247172Z test_sample.py:12: AssertionError
+2026-12-10T14:02:05.0248185Z ________________________________ test_param[3] _________________________________
+2026-12-10T14:02:06.0249198Z 
+2026-12-10T14:02:07.0250211Z n = 3
+2026-12-10T14:02:08.0251224Z 
+2026-12-10T14:02:09.0252237Z     @pytest.mark.parametrize("n", range(6))
+2026-12-10T14:02:10.0253250Z     def test_param(n):
+2026-12-10T14:02:11.0254263Z         data = {"total": n * 10, "items": list(range(n))}
+2026-12-10T14:02:12.0255276Z >       assert data["total"] == 999, "total mismatch"
+2026-12-10T14:02:13.0256289Z E       AssertionError: total mismatch
+2026-12-10T14:02:14.0257302Z E       assert 30 == 999
+2026-12-10T14:02:15.0258315Z 
+2026-12-10T14:02:16.0259328Z test_sample.py:12: AssertionError
+2026-12-10T14:02:17.0260341Z ________________________________ test_param[4] _________________________________
+2026-12-10T14:02:18.0261354Z 
+2026-12-10T14:02:19.0262367Z n = 4
+2026-12-10T14:02:20.0263380Z 
+2026-12-10T14:02:21.0264393Z     @pytest.mark.parametrize("n", range(6))
+2026-12-10T14:02:22.0265406Z     def test_param(n):
+2026-12-10T14:02:23.0266419Z         data = {"total": n * 10, "items": list(range(n))}
+2026-12-10T14:02:24.0267432Z >       assert data["total"] == 999, "total mismatch"
+2026-12-10T14:02:25.0268445Z E       AssertionError: total mismatch
+2026-12-10T14:02:26.0269458Z E       assert 40 == 999
+2026-12-10T14:02:27.0270471Z 
+2026-12-10T14:02:28.0271484Z test_sample.py:12: AssertionError
+2026-12-10T14:02:29.0272497Z ________________________________ test_param[5] _________________________________
+2026-12-10T14:02:30.0273510Z 
+2026-12-10T14:02:31.0274523Z n = 5
+2026-12-10T14:02:32.0275536Z 
+2026-12-10T14:02:33.0276549Z     @pytest.mark.parametrize("n", range(6))
+2026-12-10T14:02:34.0277562Z     def test_param(n):
+2026-12-10T14:02:35.0278575Z         data = {"total": n * 10, "items": list(range(n))}
+2026-12-10T14:02:36.0279588Z >       assert data["total"] == 999, "total mismatch"
+2026-12-10T14:02:37.0280601Z E       AssertionError: total mismatch
+2026-12-10T14:02:38.0281614Z E       assert 50 == 999
+2026-12-10T14:02:39.0282627Z 
+2026-12-10T14:02:40.0283640Z test_sample.py:12: AssertionError
+2026-12-10T14:02:41.0284653Z __________________________________ test_json ___________________________________
+2026-12-10T14:02:42.0285666Z 
+2026-12-10T14:02:43.0286679Z     def test_json():
+2026-12-10T14:02:44.0287692Z >       parse("{bad json")
+2026-12-10T14:02:45.0288705Z 
+2026-12-10T14:02:46.0289718Z test_sample.py:15: 
+2026-12-10T14:02:47.0290731Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-12-10T14:02:48.0291744Z test_sample.py:4: in parse
+2026-12-10T14:02:49.0292757Z     return json.loads(s)
+2026-12-10T14:02:50.0293770Z            ^^^^^^^^^^^^^
+2026-12-10T14:02:51.0294783Z /usr/local/lib/python3.13/json/__init__.py:352: in loads
+2026-12-10T14:02:52.0295796Z     return _default_decoder.decode(s)
+2026-12-10T14:02:53.0296809Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T14:02:54.0297822Z /usr/local/lib/python3.13/json/decoder.py:345: in decode
+2026-12-10T14:02:55.0298835Z     obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+2026-12-10T14:02:56.0299848Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T14:02:57.0300861Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-12-10T14:02:58.0301874Z 
+2026-12-10T14:02:59.0302887Z self = <json.decoder.JSONDecoder object at 0x7fb6b6031940>, s = '{bad json'
+2026-12-10T14:02:00.0303900Z idx = 0
+2026-12-10T14:02:01.0304913Z 
+2026-12-10T14:02:02.0305926Z     def raw_decode(self, s, idx=0):
+2026-12-10T14:02:03.0306939Z         """Decode a JSON document from ``s`` (a ``str`` beginning with
+2026-12-10T14:02:04.0307952Z         a JSON document) and return a 2-tuple of the Python
+2026-12-10T14:02:05.0308965Z         representation and the index in ``s`` where the document ended.
+2026-12-10T14:02:06.0309978Z     
+2026-12-10T14:02:07.0310991Z         This can be used to decode a JSON document from a string that may
+2026-12-10T14:02:08.0312004Z         have extraneous data at the end.
+2026-12-10T14:02:09.0313017Z     
+2026-12-10T14:02:10.0314030Z         """
+2026-12-10T14:02:11.0315043Z         try:
+2026-12-10T14:02:12.0316056Z >           obj, end = self.scan_once(s, idx)
+2026-12-10T14:02:13.0317069Z                        ^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T14:02:14.0318082Z E           json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+2026-12-10T14:02:15.0319095Z 
+2026-12-10T14:02:16.0320108Z /usr/local/lib/python3.13/json/decoder.py:361: JSONDecodeError
+2026-12-10T14:02:17.0321121Z __________________________________ test_print __________________________________
+2026-12-10T14:02:18.0322134Z 
+2026-12-10T14:02:19.0323147Z     def test_print():
+2026-12-10T14:02:20.0324160Z         print("lots of captured output\n" * 50)
+2026-12-10T14:02:21.0325173Z >       assert [1, 2, 3] == [1, 2, 4]
+2026-12-10T14:02:22.0326186Z E       assert [1, 2, 3] == [1, 2, 4]
+2026-12-10T14:02:23.0327199Z E         
+2026-12-10T14:02:24.0328212Z E         At index 2 diff: 3 != 4
+2026-12-10T14:02:25.0329225Z E         Use -v to get more diff
+2026-12-10T14:02:26.0330238Z 
+2026-12-10T14:02:27.0331251Z test_sample.py:19: AssertionError
+2026-12-10T14:02:28.0332264Z ----------------------------- Captured stdout call -----------------------------
+2026-12-10T14:02:29.0333277Z lots of captured output
+2026-12-10T14:02:30.0334290Z lots of captured output
+2026-12-10T14:02:31.0335303Z lots of captured output
+2026-12-10T14:02:32.0336316Z lots of captured output
+2026-12-10T14:02:33.0337329Z lots of captured output
+2026-12-10T14:02:34.0338342Z lots of captured output
+2026-12-10T14:02:35.0339355Z lots of captured output
+2026-12-10T14:02:36.0340368Z lots of captured output
+2026-12-10T14:02:37.0341381Z lots of captured output
+2026-12-10T14:02:38.0342394Z lots of captured output
+2026-12-10T14:02:39.0343407Z lots of captured output
+2026-12-10T14:02:40.0344420Z lots of captured output
+2026-12-10T14:02:41.0345433Z lots of captured output
+2026-12-10T14:02:42.0346446Z lots of captured output
+2026-12-10T14:02:43.0347459Z lots of captured output
+2026-12-10T14:02:44.0348472Z lots of captured output
+2026-12-10T14:02:45.0349485Z lots of captured output
+2026-12-10T14:02:46.0350498Z lots of captured output
+2026-12-10T14:02:47.0351511Z lots of captured output
+2026-12-10T14:02:48.0352524Z lots of captured output
+2026-12-10T14:02:49.0353537Z lots of captured output
+2026-12-10T14:02:50.0354550Z lots of captured output
+2026-12-10T14:02:51.0355563Z lots of captured output
+2026-12-10T14:02:52.0356576Z lots of captured output
+2026-12-10T14:02:53.0357589Z lots of captured output
+2026-12-10T14:02:54.0358602Z lots of captured output
+2026-12-10T14:02:55.0359615Z lots of captured output
+2026-12-10T14:02:56.0360628Z lots of captured output
+2026-12-10T14:02:57.0361641Z lots of captured output
+2026-12-10T14:02:58.0362654Z lots of captured output
+2026-12-10T14:02:59.0363667Z lots of captured output
+2026-12-10T14:02:00.0364680Z lots of captured output
+2026-12-10T14:02:01.0365693Z lots of captured output
+2026-12-10T14:02:02.0366706Z lots of captured output
+2026-12-10T14:02:03.0367719Z lots of captured output
+2026-12-10T14:02:04.0368732Z lots of captured output
+2026-12-10T14:02:05.0369745Z lots of captured output
+2026-12-10T14:02:06.0370758Z lots of captured output
+2026-12-10T14:02:07.0371771Z lots of captured output
+2026-12-10T14:02:08.0372784Z lots of captured output
+2026-12-10T14:02:09.0373797Z lots of captured output
+2026-12-10T14:02:10.0374810Z lots of captured output
+2026-12-10T14:02:11.0375823Z lots of captured output
+2026-12-10T14:02:12.0376836Z lots of captured output
+2026-12-10T14:02:13.0377849Z lots of captured output
+2026-12-10T14:02:14.0378862Z lots of captured output
+2026-12-10T14:02:15.0379875Z lots of captured output
+2026-12-10T14:02:16.0380888Z lots of captured output
+2026-12-10T14:02:17.0381901Z lots of captured output
+2026-12-10T14:02:18.0382914Z lots of captured output
+2026-12-10T14:02:19.0383927Z 
+2026-12-10T14:02:20.0384940Z =========================== short test summary info ============================
+2026-12-10T14:02:21.0385953Z FAILED test_sample.py::test_param[0] - AssertionError: total mismatch
+2026-12-10T14:02:22.0386966Z FAILED test_sample.py::test_param[1] - AssertionError: total mismatch
+2026-12-10T14:02:23.0387979Z FAILED test_sample.py::test_param[2] - AssertionError: total mismatch
+2026-12-10T14:02:24.0388992Z FAILED test_sample.py::test_param[3] - AssertionError: total mismatch
+2026-12-10T14:02:25.0390005Z FAILED test_sample.py::test_param[4] - AssertionError: total mismatch
+2026-12-10T14:02:26.0391018Z FAILED test_sample.py::test_param[5] - AssertionError: total mismatch
+2026-12-10T14:02:27.0392031Z FAILED test_sample.py::test_json - json.decoder.JSONDecodeError: Expecting pr...
+2026-12-10T14:02:28.0393044Z FAILED test_sample.py::test_print - assert [1, 2, 3] == [1, 2, 4]
+2026-12-10T14:02:29.0394057Z ========================= 8 failed, 1 passed in 0.04s ==========================
+2026-12-10T14:02:30.0395070Z ##[error]Process completed with exit code 1.
