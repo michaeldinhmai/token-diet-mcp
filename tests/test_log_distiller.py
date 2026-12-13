@@ -44,6 +44,11 @@ CASES = {
     "docker_buildkit.log": ("docker_ci", ["No matching distribution found for torch==9.9.9",
                                           "failed to solve", "7 | >>> RUN pip install"],
                             ["package12-", "load build definition"]),
+    "status_runner.log": ("status_lines", [
+        "14 of 18 files passed; failed: test_alerts.py", "FAIL test_cli.py  (2 failed)",
+        "FAIL rescore re-applies the current config", "{'applied_at': None",
+        "FAIL REJECT    Technical Account Manager", "+3 more failures here", "17 failed, 50 passed",
+    ], ["ok   load_config", "WARNING in webapp", "ok   test_mcp.py", "dashboard_import_endpoint"]),
     "service.log": ("generic_log", ["Connection refused: postgres://db:5432", "×10 in log",
                                     "CRITICAL app.main Giving up", "worker exited with code 3"],
                     ["/api/items/200 "]),
@@ -205,3 +210,24 @@ def test_failing_or_unknown_logs_are_not_called_passing():
     d = distill("\n".join([f"t.py::test_{i} PASSED" for i in range(9)] + ["t.py::test_x FAILED",
                                                                           "==== 1 failed, 9 passed in 0.2s ===="]))
     assert "all passed |" not in d.text.splitlines()[0], d.text
+
+
+def test_status_lines_tap_and_crashed_file():
+    tap = "\n".join(["1..5", "ok 1 - parses config", "ok 2 - loads db", "not ok 3 - rejects bad input",
+                     "  # expected 400, got 200", "ok 4 - exports csv", "ok 5 - cleans up", "# tests 5",
+                     "# pass 4", "# fail 1"])
+    d = distill(tap)
+    assert d.format == "status_lines", d.scores
+    assert "not ok 3 - rejects bad input" in d.text and "expected 400, got 200" in d.text, d.text
+    assert "loads db" not in d.text, d.text
+
+    # A test file that crashes on import has no FAIL line of its own: keep its traceback.
+    crash = "\n".join(["ok   test_a.py", "ok   test_b.py", "FAIL test_c.py", "Traceback (most recent call last):",
+                       '  File "/repo/tests/test_c.py", line 3, in <module>', "    import httpx",
+                       "ModuleNotFoundError: No module named 'httpx'", "ok   test_d.py", "",
+                       "3 of 4 files passed; failed: test_c.py"])
+    d = distill(crash)
+    assert d.format == "status_lines", d.scores
+    for needle in ("FAIL test_c.py", "No module named 'httpx'", "3 of 4 files passed"):
+        assert needle in d.text, f"missing {needle!r}\n{d.text}"
+    assert "ok   test_a.py" not in d.text, d.text

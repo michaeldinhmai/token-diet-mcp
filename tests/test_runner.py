@@ -6,7 +6,7 @@ import tempfile
 from pathlib import Path
 
 
-from tokendiet.log_distiller.runner import CommandDenied, check_command, run
+from tokendiet.log_distiller.runner import CommandDenied, check_command, find_venv, run, venv_bin
 
 PY = Path(sys.executable).name  # python / python3
 
@@ -83,3 +83,54 @@ def test_python_script_inside_cwd_is_allowed():
         if os.name == "posix":
             (cwd / "link.py").symlink_to(Path(other) / "evil.py")
             _denied(f"{PY} link.py", cwd, "only allowed with")                     # symlink escaping cwd
+
+
+def _fake_venv(root: Path, name: str = ".venv") -> Path:
+    """A directory that looks like a venv to find_venv, with an executable python stub."""
+    venv = root / name
+    bindir = venv_bin(venv)
+    bindir.mkdir(parents=True)
+    (venv / "pyvenv.cfg").write_text("home = /usr/bin\n")
+    exe = bindir / ("python.exe" if os.name == "nt" else "python")
+    if os.name == "nt":
+        exe.write_bytes(b"")  # only looked up, never run
+    else:
+        exe.write_text(f"#!/bin/sh\nexec {sys.executable} \"$@\"\n")
+        exe.chmod(0o755)
+    return venv
+
+
+def test_project_venv_python_wins_over_path():
+    with tempfile.TemporaryDirectory() as tmp:
+        repo = Path(tmp).resolve()
+        (repo / ".git").mkdir()
+        (repo / "tests").mkdir()
+        (repo / "tests" / "run_all.py").write_text(
+            "import os, sys\nprint('VENV=' + os.environ.get('VIRTUAL_ENV', ''))\n")
+        assert find_venv(repo) is None
+        assert check_command(f"{PY} -m pytest", repo)[0] == shutil_which(PY)  # no venv: PATH
+
+        venv = _fake_venv(repo)
+        assert find_venv(repo) == repo / ".venv"
+        assert find_venv(repo / "tests") == repo / ".venv"  # found from a subdirectory
+        for name in ("python", "python3", "py"):
+            argv = check_command(f"{name} tests/run_all.py", repo)
+            assert Path(argv[0]).parent == venv_bin(venv), (name, argv)
+        if os.name == "posix":  # the stub interpreter is a shell script
+            res = run(check_command("python tests/run_all.py", repo), repo, 30)
+            assert res.exit_code == 0 and f"VENV={venv}" in res.output, res.output
+
+    with tempfile.TemporaryDirectory() as tmp:
+        outer = Path(tmp).resolve()
+        _fake_venv(outer)
+        repo = outer / "repo"
+        (repo / ".git").mkdir(parents=True)
+        assert find_venv(repo) is None  # never looks past the git root
+        (outer / "plain").mkdir()
+        (outer / "plain" / "env").mkdir()  # an "env" dir without pyvenv.cfg isn't a venv
+        assert find_venv(outer / "plain") == outer / ".venv"
+
+
+def shutil_which(name: str) -> str | None:
+    import shutil
+    return shutil.which(name)

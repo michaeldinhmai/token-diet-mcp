@@ -1,0 +1,112 @@
+FAIL test_alerts.py
+ok   linkedin_eml_gives_title_company_location_and_clean_links
+ok   ziprecruiter_drops_buttons_footer_and_sign_in_token
+ok   ziprecruiter_plain_text_matches_its_html_version
+ok   plain_text_indeed_alert
+ok   no_token_or_tracking_survives_in_any_url
+ok   unknown_links_and_non_alert_mail_give_nothing
+ok   lookalike_hosts_are_not_job_sites
+ok   hostile_input_parses_quickly
+FAIL cli_imports_once_and_exits_2_when_nothing_recognised
+       
+ok   dashboard_import_endpoint
+
+1 failed
+
+ok   test_autotailor.py
+FAIL test_cli.py
+ok   load_config exits helpfully when config.json is absent
+ok   load_config parses a real file
+ok   _role_family classifies known titles and falls back otherwise
+ok   _role_family honours a config override instead of the packaged default
+ok   hiring-manager search keeps LinkedIn queries non-executable
+ok   hiring-manager search surfaces reporting lines, capped at three
+ok   _adapter_name_for routes a db id via its source prefix
+ok   _adapter_name_for refuses an id whose ATS has no queueable adapter
+ok   _adapter_name_for reports a missing id rather than crashing
+ok   _adapter_name_for routes a URL by domain
+ok   login-gated ATSes are refused with the login instruction
+ok   an unroutable target is rejected
+ok   every documented subcommand parses and binds a handler
+ok   an unknown subcommand is rejected rather than silently ignored
+ok   list prints seeded matches and says so when there are none
+ok   mark writes the status through to the database
+ok   mark refuses a status outside the allowed set
+ok   show renders the detail view for a real id and exits for a bad one
+ok   delete honours a declined confirmation prompt
+ok   delete --yes removes the row without prompting
+ok   export writes a CSV with a header and one row per match
+FAIL ingest stores and scores new listings, reports failed sources, never duplicates
+       
+FAIL rescore re-applies the current config to every stored listing
+       
+
+2 failed
+
+ok   test_companies.py
+ok   test_features.py
+ok   test_help.py
+ok   test_llm.py
+ok   test_locations.py
+ok   test_mailbox.py
+FAIL test_matcher.py
+--- fixture config ---
+FAIL REJECT    International Sales Engineer           title matches none of ['sales engineer', 'technical account manager', 'solutions consultant', 'customer success manager', 'account manager']
+FAIL REJECT    Internal Tools Sales Engineer          title matches none of ['sales engineer', 'technical account manager', 'solutions consultant', 'customer success manager', 'account manager']
+ok   REJECT    Solutions Engineer Intern              title matches none of ['sales engineer', 'technical account manager', 'solutions consultant', 'customer success manager', 'account manager']
+FAIL REJECT    Technical Account Manager              title matches none of ['sales engineer', 'technical account manager', 'solutions consultant', 'customer success manager', 'account manager']
+ok   REJECT    Engineering Manager, Solutions         title matches none of ['sales engineer', 'technical account manager', 'solutions consultant', 'customer success manager', 'account manager']
+FAIL REJECT    Sales Engineer                         title matches none of ['sales engineer', 'technical account manager', 'solutions consultant', 'customer success manager', 'account manager']
+FAIL REJECT    Senior Solutions Consultant            title matches none of ['sales engineer', 'technical account manager', 'solutions consultant', 'customer success manager', 'account manager']
+FAIL REJECT    Pre-Sales Engineer                     title matches none of ['sales engineer', 'technical account manager', 'solutions consultant', 'customer success manager', 'account manager']
+ok   REJECT    Account Executive, Enterprise          title matches none of ['sales engineer', 'technical account manager', 'solutions consultant', 'customer success manager', 'account manager']
+FAIL REJECT    Senior Technical Account Manager       title matches none of ['sales engineer', 'technical account manager', 'solutions consultant', 'customer success manager', 'account manager']
+FAIL REJECT    Technical Account Manager, Enterprise  title matches none of ['sales engineer', 'technical account manager', 'solutions consultant', 'customer success manager', 'account manager']
+ok   REJECT    Sales Engineer Enablement Manager      title matches none of ['sales engineer', 'technical account manager', 'solutions consultant', 'customer success manager', 'account manager']
+ok   REJECT    Manager, Solutions Consultant          title matches none of ['sales engineer', 'technical account manager', 'solutions consultant', 'customer success manager', 'account manager']
+FAIL REJECT    Solutions Consultant                   title matches none of ['sales engineer', 'technical account manager', 'solutions consultant', 'customer success manager', 'account manager']
+FAIL REJECT    Sales Engineer - Insurance & Asset Management title matches none of ['sales engineer', 'technical account manager', 'solutions consultant', 'customer success manager', 'account manager']
+FAIL REJECT    Solutions Consultant, Vulnerability Management title matches none of ['sales engineer', 'technical account manager', 'solutions consultant', 'customer success manager', 'account manager']
+--- fixture config — soft title tier ---
+FAIL REJECT    Customer Success Manager               title matches none of ['sales engineer', 'technical account manager', 'solutions consultant', 'customer success manager', 'account manager']
+ok   REJECT    Customer Success Manager               title matches none of ['sales engineer', 'technical account manager', 'solutions consultant', 'customer success manager', 'account manager']
+FAIL REJECT    Account Manager                        title matches none of ['sales engineer', 'technical account manager', 'solutions consultant', 'customer success manager', 'account manager']
+ok   REJECT    Account Manager                        title matches none of ['sales engineer', 'technical account manager', 'solutions consultant', 'customer success manager', 'account manager']
+
+(no config.json — fixture pass only)
+
+13 failed
+
+ok   test_mcp.py
+ok   test_reminders.py
+ok   test_salary.py
+ok   test_security.py
+ok   test_settings.py
+ok   test_sources.py
+FAIL test_webapp.py
+FAIL adding_a_listing_scores_it_and_rejects_duplicates_and_gaps
+       {'applied_at': None, 'city': None, 'company': 'Acme', 'country': 'United States', 'department': '', 'description': None, 'first_seen': '2026-12-13T04:59:29+00:00', 'hiring_manager': None, 'id': 1, 'location': 'Remote - United States', 'next_step': None, 'next_step_at': None, 'onsite_risk': [], 'posted_at': None, 'reasons': "title matches none of ['analyst']", 'remote_label': 'Remote, US', 'resume_path': None, 'salary_label': None, 'salary_max': None, 'salary_min': None, 'score': -1, 'score_pct': 0, 'source': 'manual', 'stale': False, 'state': None, 'status': 'new', 'title': 'Data Analyst', 'url': 'https://x.test/1'}
+ok   status_changes_are_validated_and_stamp_applied_at
+ok   hiring_manager_can_be_set_and_cleared
+ok   deleting_a_listing_removes_only_that_one
+ok   job_list_filters_by_status_and_search
+ok   missing_config_is_a_clean_error_not_a_crash
+ok   contacts_add_update_list_delete
+ok   export_puts_remote_and_local_first_and_honours_filters
+ok   action_buttons_run_the_cli_and_report_failures
+ok   ingest_reports_counts_and_unreachable_boards_as_json
+ok   status_changes_and_notes_build_a_timeline
+ok   next_step_is_validated_and_flagged_on_the_board
+ok   funnel_counts_interviews_that_ended_in_rejection
+ok   apply_needs_a_reread_and_points_out_differences
+
+1 failed
+[2026-12-13 04:59:29,848] WARNING in webapp: jobagent no-such-command failed: usage: jobagent [-h]
+                {ingest,import-email,rescore,digest,schedule,mcp,mcp-setup,list,show,set-hm,mark,delete,open,apply,queue,tailor,find-hm,contact,export} ...
+jobagent: error: argument command: invalid choice: 'no-such-command' (choose from 'ingest', 'import-email', 'rescore', 'digest', 'schedule', 'mcp', 'mcp-setup', 'list', 'show', 'set-hm', 'mark', 'delete', 'open', 'apply', 'queue', 'tailor', 'find-hm', 'contact', 'export')
+[2026-12-13 04:59:29,990] WARNING in webapp: jobagent schedule maybe failed: usage: jobagent schedule [-h] [--json] {on,off,status}
+jobagent schedule: error: argument state: invalid choice: 'maybe' (choose from 'on', 'off', 'status')
+
+ok   test_xss.js
+
+14 of 18 files passed; failed: test_alerts.py, test_cli.py, test_matcher.py, test_webapp.py

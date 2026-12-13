@@ -11,6 +11,10 @@ Guardrails, in order:
    cwd (`python tests/run_all.py`), but never `-c` or a script outside cwd.
 3. Path-qualified executables (./gradlew, node_modules/.bin/jest) must live
    inside cwd.
+   A bare executable is looked up in the project's virtualenv first (.venv, venv
+   or env with a pyvenv.cfg, in cwd or a parent up to the git root), so
+   `python`, `pytest` or `ruff` mean the project's, not whatever the MCP
+   server's PATH finds. python/python3/py all map to the venv's python.
 4. Timeout with whole-process-group kill; output captured to a temp file and
    capped so a runaway log can't exhaust memory.
 5. Every attempt, allowed or denied, is written to command_runs.
@@ -76,6 +80,28 @@ QUIET_ENV = {
     "NO_COLOR": "1", "FORCE_COLOR": "0", "PY_COLORS": "0", "CLICOLOR": "0",
     "TERM": "dumb", "PYTHONUNBUFFERED": "1", "npm_config_color": "false",
 }
+
+
+VENV_DIR_NAMES = (".venv", "venv", "env")
+VENV_SEARCH_LEVELS = 4
+
+
+def find_venv(cwd: Path) -> Path | None:
+    """The project's virtualenv: cwd or a parent (stopping at the git root) holding a
+    .venv/venv/env directory with a pyvenv.cfg. None if there isn't one."""
+    d = cwd
+    for _ in range(VENV_SEARCH_LEVELS):
+        for name in VENV_DIR_NAMES:
+            if (d / name / "pyvenv.cfg").is_file():
+                return d / name
+        if (d / ".git").exists() or d.parent == d:
+            break
+        d = d.parent
+    return None
+
+
+def venv_bin(venv: Path) -> Path:
+    return venv / ("Scripts" if os.name == "nt" else "bin")
 
 
 class CommandDenied(ValueError):
@@ -171,7 +197,12 @@ def check_command(command: str, cwd: Path, extra_allow: tuple[str, ...] = ()) ->
             raise CommandDenied(f"{exe!r} not found in {cwd}")
         path = str(resolved)
     else:
-        found = shutil.which(exe)
+        found = None
+        venv = find_venv(cwd)
+        if venv is not None:
+            found = shutil.which("python" if name in PYTHON_NAMES else exe, path=str(venv_bin(venv)))
+        if found is None:
+            found = shutil.which(exe)
         if found is None:
             raise CommandDenied(f"{exe!r} not found on PATH")
         path = found
@@ -180,6 +211,12 @@ def check_command(command: str, cwd: Path, extra_allow: tuple[str, ...] = ()) ->
 
 def run(argv: list[str], cwd: Path, timeout_s: int) -> RunResult:
     env = {**os.environ, **QUIET_ENV}
+    venv = find_venv(cwd)
+    if venv is not None:
+        # Child processes (npm scripts, a runner calling `python`) see the same venv.
+        env["VIRTUAL_ENV"] = str(venv)
+        env["PATH"] = str(venv_bin(venv)) + os.pathsep + env.get("PATH", "")
+        env.pop("PYTHONHOME", None)
     popen_kwargs: dict = {}
     if os.name == "posix":
         popen_kwargs["start_new_session"] = True

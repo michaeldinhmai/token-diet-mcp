@@ -16,6 +16,7 @@ PIPELINES: dict[str, P.Pipeline] = {
     "playwright": P.playwright,
     "gradle_java": P.gradle_java,
     "node_ts": P.node_ts,
+    "status_lines": P.status_lines,
     "generic_log": P.generic_log,
     # docker_ci is bound in _run_pipeline because it recurses into the failing step.
 }

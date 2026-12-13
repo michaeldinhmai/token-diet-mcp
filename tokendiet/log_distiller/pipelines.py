@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from tokendiet.log_distiller.text import (
     Section,
@@ -570,6 +570,139 @@ def docker_ci(lines: list[str], opts: Options, nested: Callable[[list[str], int]
         tail = gha_errors[-5:] or [lines[fail_idx].strip()]
         sections.append(Section("CI result", dedupe_by_shape(tail), priority=4))
     return sections if any(sections) else []
+
+
+# ============================================================================
+# status_lines: one "ok <name>" / "FAIL <name>" line per check
+# ============================================================================
+# Hand-rolled runners (a run_all.py looping over test files), TAP, go test and
+# many shell test harnesses print a status word then the check's name. The useful
+# part of a failing run is the FAIL lines, what each printed right after it, and
+# the final tally; every ok line can go.
+
+ST_LINE = re.compile(
+    r"^(?P<indent>\s*)(?P<word>not ok|ok|OK|PASS(?:ED)?|FAIL(?:ED)?|ERROR|SKIP(?:PED)?|skip)"
+    r"(?:\s+\d+(?:\s+-)?)?[ \t]+(?P<name>\S.*?)\s*$"
+)
+ST_FAIL_WORDS = frozenset({"not ok", "FAIL", "FAILED", "ERROR"})
+ST_SKIP_WORDS = frozenset({"SKIP", "SKIPPED", "skip"})
+# A status line naming a file (or a go package) opens a group: the runner's own
+# per-file line, followed by whatever that file printed.
+ST_FILE = re.compile(
+    r"^\S+\.(?:py|[cm]?js|jsx|ts|tsx|rb|go|rs|java|kt|sh|bats|php|exs?|pl|t)$"
+    r"|^\S+/\S+(?:\s+[\d.]+m?s)?$"
+)
+ST_SUMMARY = re.compile(
+    r"^\s*(?:\d+ of \d+ \S+ passed\b.*|\d+ (?:failed|passed|errors?)\b.*|# (?:tests|pass|fail) \d+)\s*$"
+    r"|;\s*failed:",
+    re.I,
+)
+ST_LABEL = re.compile(r"^\s*(?:-{3,}|={3,}|#{2,})\s*\S.*$")
+ST_DETAIL_MAX = 6
+ST_FAILS_PER_GROUP = 10
+ST_LINE_CHARS = 200
+
+
+def _clip(line: str) -> str:
+    line = line.rstrip()
+    return line if len(line) <= ST_LINE_CHARS else line[: ST_LINE_CHARS - 1] + "…"
+
+
+@dataclass
+class _StGroup:
+    header: str | None
+    header_failed: bool = False
+    items: list[str] = field(default_factory=list)  # failures, their details, and labels
+    fails: int = 0
+    hidden: int = 0
+    other: list[str] = field(default_factory=list)  # unclaimed output, for crashed files
+
+
+def status_lines(lines: list[str], opts: Options) -> list[Section]:
+    parsed = [ST_LINE.match(line) for line in lines]
+    if sum(1 for m in parsed if m) < 3:
+        return []
+    groups: list[_StGroup] = [_StGroup(None)]
+    passed = skipped = failed = 0
+    summaries: list[str] = []
+    pending_label: str | None = None
+    i, n = 0, len(lines)
+    while i < n:
+        m, line = parsed[i], lines[i]
+        if m is None:
+            if ST_SUMMARY.search(line):
+                summaries.append(line.strip())
+            elif ST_LABEL.match(line):
+                pending_label = _clip(line.strip())
+            elif line.strip() and not TB_START.match(line):
+                groups[-1].other.append(_clip(line))
+            i += 1
+            continue
+        word, name = m["word"], m["name"]
+        is_fail = word in ST_FAIL_WORDS
+        if ST_FILE.match(name) and not m["indent"]:
+            groups.append(_StGroup(_clip(line.strip()), header_failed=is_fail))
+            pending_label = None
+            i += 1
+            continue
+        if not is_fail:
+            if word in ST_SKIP_WORDS:
+                skipped += 1
+            else:
+                passed += 1
+            i += 1
+            continue
+        failed += 1
+        group = groups[-1]
+        group.fails += 1
+        # Lines printed right after a FAIL (assertion message, diff) belong to it.
+        detail: list[str] = []
+        j = i + 1
+        while j < n and parsed[j] is None and lines[j].strip() and not ST_SUMMARY.search(lines[j]) \
+                and not ST_LABEL.match(lines[j]) and not TB_START.match(lines[j]):
+            if len(detail) < ST_DETAIL_MAX:
+                detail.append("    " + _clip(lines[j].strip()))
+            j += 1
+        if group.fails > ST_FAILS_PER_GROUP:
+            group.hidden += 1
+        else:
+            if pending_label:
+                group.items.append("  " + pending_label)
+                pending_label = None
+            group.items.append("  " + _clip(line.strip()))
+            group.items.extend(detail)
+        i = j
+
+    # Python tracebacks (a test file that crashed on import, an uncaught error).
+    tracebacks = _dedupe_blocks(extract_python_tracebacks(lines))
+
+    body: list[str] = []
+    for group in groups:
+        if not (group.header_failed or group.fails):
+            continue
+        if group.header:
+            body.append(group.header + (f"  ({group.fails} failed)" if group.fails else ""))
+        body.extend(group.items)
+        if group.hidden:
+            body.append(f"  … +{group.hidden} more failures here")
+        if group.header_failed and not group.fails and not tracebacks:
+            # The file failed without a FAIL line of its own: its last output is the clue.
+            body.extend("    " + ln.strip() for ln in group.other[-5:])
+    if not body and not tracebacks:
+        return []
+
+    tally = f"{failed} failed, {passed} passed" + (f", {skipped} skipped" if skipped else "")
+    result = [summaries[-1]] if summaries else []
+    result.append(f"({tally} status lines; passing lines collapsed)")
+    sections = [Section("Result", result, priority=0)]
+    if body:
+        sections.append(Section("Failures", body, priority=5))
+    if tracebacks:
+        sections.append(Section("Traceback", tracebacks[-1], priority=8))
+        if len(tracebacks) > 1:
+            sections.append(Section(f"Earlier tracebacks ({len(tracebacks) - 1})",
+                                    [ln for b in tracebacks[:-1] for ln in b + [""]], priority=40))
+    return sections
 
 
 # ============================================================================
