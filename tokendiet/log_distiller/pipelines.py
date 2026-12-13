@@ -599,8 +599,8 @@ ST_SUMMARY = re.compile(
 )
 ST_LABEL = re.compile(r"^\s*(?:-{3,}|={3,}|#{2,})\s*\S.*$")
 ST_DETAIL_MAX = 6
-ST_FAILS_PER_GROUP = 10
-ST_LINE_CHARS = 200
+ST_FAILS_PER_GROUP = 6
+ST_LINE_CHARS = 160
 
 
 def _clip(line: str) -> str:

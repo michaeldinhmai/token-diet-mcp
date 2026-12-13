@@ -47,7 +47,7 @@ CASES = {
     "status_runner.log": ("status_lines", [
         "14 of 18 files passed; failed: test_alerts.py", "FAIL test_cli.py  (2 failed)",
         "FAIL rescore re-applies the current config", "{'applied_at': None",
-        "FAIL REJECT    Technical Account Manager", "+3 more failures here", "17 failed, 50 passed",
+        "FAIL REJECT    Technical Account Manager", "+7 more failures here", "17 failed, 50 passed",
     ], ["ok   load_config", "WARNING in webapp", "ok   test_mcp.py", "dashboard_import_endpoint"]),
     "service.log": ("generic_log", ["Connection refused: postgres://db:5432", "×10 in log",
                                     "CRITICAL app.main Giving up", "worker exited with code 3"],
