@@ -70,11 +70,44 @@ pip install -e '.[ast,semantic]'          # tree-sitter grammars + fastembed (bo
 python -m tokendiet embed-warmup          # one-time ~67 MB model download, so the first cache_get isn't slow
 python -m tokendiet cache-calibrate       # paraphrase vs near-miss similarity for your embedder
 python -m tokendiet init                  # creates ~/.tokendiet/state.db
-python -m tests.run_tests                 # 71 plain-assert tests
+python -m tests.run_tests                 # plain-assert tests
 python -m tokendiet mcp-setup             # print config for all three clients
 python -m tokendiet mcp-setup --client claude-desktop --write   # or install it (backs up first)
+python -m tokendiet install-hooks         # make Claude Code use it automatically (below)
 python -m tokendiet stats
 ```
+
+## Run it automatically in Claude Code
+
+```bash
+python -m tokendiet install-hooks        # --dry-run to preview; uninstall-hooks to undo
+```
+
+Run it with the venv's python (on Windows: `.venv\Scripts\python.exe -m tokendiet install-hooks`);
+the hooks call that interpreter by absolute path. It backs up and merges `~/.claude/settings.json`,
+adds a short block to `~/.claude/CLAUDE.md`, and registers the MCP server at user scope. Re-running
+replaces only token-diet's entries. After that, nothing needs to be called by name:
+
+| Hook | What happens |
+| --- | --- |
+| SessionStart | Your saved global rules plus this repo's (`project:<git folder name>`) are injected, under 450 tokens. Nothing is injected when there are none. |
+| PreToolUse `Read` | A whole-file read of a code file over 200 lines is answered with a line-numbered outline instead. Claude then reads the lines it needs with offset/limit. Reading the whole file a second time in the same session goes through. |
+| PreToolUse `Bash` | A plain test/build command (same allowlist as `run_and_distill`) that your permission rules **already allow** is rewritten to `python -m tokendiet wrap -- '<command>'`, which runs it in bash, keeps the exit code, prints the distilled log and saves the full log under `~/.tokendiet/runs/`. Commands that would prompt you, match a deny/ask rule, use pipes/`&&`, or run in the background are left alone. |
+| PostToolUse `Bash` | Output of a *successful* command over 80 lines that looks like a known build/test/CI format is replaced by its distilled form (full log saved). Unrecognised output (git log, cat, ls) is never touched. |
+
+Why the Bash wrapper: Claude Code lets PostToolUse replace output only for commands that succeed.
+Failing runs go to PostToolUseFailure, which can't change what Claude sees, and those are the long
+ones. A PreToolUse rewrite only takes effect with `permissionDecision: "allow"`, so the hook gives
+that only when your own rules already allow the original command.
+
+Every hook fails open: on any error the tool call runs untouched and the traceback goes to
+`~/.tokendiet/hooks.log`. Savings show up in `python -m tokendiet stats` as `hook:*` rows;
+follow-up partial reads of an outlined file are charged back against its savings.
+
+Turn parts off with `install-hooks --no-session/--no-read/--no-bash`, or per environment with
+`TOKENDIET_HOOK_SESSION=0`, `TOKENDIET_HOOK_READ=0`, `TOKENDIET_HOOK_BASH=0`, `TOKENDIET_HOOK_WRAP=0`.
+Thresholds: `TOKENDIET_READ_MIN_LINES` (200), `TOKENDIET_POST_MIN_LINES` (80),
+`TOKENDIET_WRAP_MIN_LINES` (40), `TOKENDIET_CONTEXT_TOKENS` (450).
 
 ## Writing a tool
 
