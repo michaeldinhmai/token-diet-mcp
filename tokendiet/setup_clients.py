@@ -101,12 +101,18 @@ def install_json(path: Path, entry: dict[str, Any]) -> Path | None:
 
 
 def install_claude_code(entry: dict[str, Any]) -> str:
-    if shutil.which("claude") is None:
+    # Resolve the full path: on Windows `claude` is usually claude.cmd (npm shim), which
+    # CreateProcess won't find from the bare name ([WinError 2]) even though the shell does.
+    exe = shutil.which("claude")
+    if exe is None:
         raise SetupError("`claude` CLI not found on PATH; run the printed command after installing Claude Code")
     cmd = claude_code_command(entry)
-    # Re-adding an existing name fails, so remove first; a missing entry is fine.
-    subprocess.run(["claude", "mcp", "remove", "--scope", "user", SERVER_KEY], capture_output=True, text=True)
-    proc = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        # Re-adding an existing name fails, so remove first; a missing entry is fine.
+        subprocess.run([exe, "mcp", "remove", "--scope", "user", SERVER_KEY], capture_output=True, text=True)
+        proc = subprocess.run([exe, *cmd[1:]], capture_output=True, text=True)
+    except OSError as exc:
+        raise SetupError(f"could not run {exe}: {exc}") from exc
     if proc.returncode != 0:
         raise SetupError(f"`{' '.join(cmd)}` failed: {proc.stderr.strip() or proc.stdout.strip()}")
     return proc.stdout.strip()
