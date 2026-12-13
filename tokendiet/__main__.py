@@ -115,8 +115,14 @@ def _cmd_install_hooks(args: argparse.Namespace, _: Settings) -> int:
     plan = Plan(session=not args.no_session, read=not args.no_read, bash=not args.no_bash)
     try:
         report = install(plan, claude_md=not args.no_claude_md, mcp=not args.no_mcp, dry_run=args.dry_run)
-    except (InstallError, OSError) as exc:
+    except InstallError as exc:
         print(f"error: {exc}", file=sys.stderr)
+        return 1
+    except OSError as exc:
+        # Name the file: a bare "[WinError 2]" doesn't say what was missing.
+        what = exc.filename or "a file"
+        print(f"error: {exc.strerror or exc} ({what}). Nothing after this step ran; "
+              "re-run with --no-mcp to skip registering the MCP server.", file=sys.stderr)
         return 1
     print("\n".join(report.lines))
     return 0 if report.ok else 1

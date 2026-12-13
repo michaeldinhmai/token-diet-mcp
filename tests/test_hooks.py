@@ -328,3 +328,16 @@ def test_install_and_uninstall_files():
         else:
             raise AssertionError("broken settings.json must not be overwritten")
         assert (cfg / "settings.json").read_text() == "{broken"
+
+
+def test_manual_mcp_command_survives_powershell_on_windows():
+    from tokendiet.hooks.install import manual_mcp_command
+    from tokendiet.setup_clients import server_entry
+
+    entry = server_entry(python="C:\\Users\\me\\token diet\\.venv\\Scripts\\python.exe", env={})
+    win = manual_mcp_command(entry, "win32")
+    assert win.startswith('cmd /c "claude mcp add --scope user token-diet -- ')
+    assert '""C:\\Users\\me\\token diet\\.venv\\Scripts\\python.exe""' in win
+    assert win.endswith(' -m tokendiet mcp"')
+    assert manual_mcp_command(server_entry(python="/v/bin/python", env={}), "darwin") == \
+        "claude mcp add --scope user token-diet -- /v/bin/python -m tokendiet mcp"
