@@ -91,3 +91,38 @@ def test_cli_reports_config_errors():
             os.environ.pop("TOKENDIET_TOKENIZER", None)
         else:
             os.environ["TOKENDIET_TOKENIZER"] = old
+
+
+def test_install_claude_code_runs_the_resolved_shim_path():
+    # Windows: `claude` is claude.cmd; subprocess can't launch the bare name ([WinError 2]).
+    import tokendiet.setup_clients as sc
+
+    calls = []
+
+    class Proc:
+        returncode, stdout, stderr = 0, "added", ""
+
+    def fake_run(argv, **kw):
+        calls.append(argv)
+        return Proc()
+
+    def boom(argv, **kw):
+        raise FileNotFoundError(2, "The system cannot find the file specified")
+
+    old_which, old_run = sc.shutil.which, sc.subprocess.run
+    try:
+        sc.shutil.which = lambda name: r"C:\npm\claude.cmd" if name == "claude" else None
+        sc.subprocess.run = fake_run
+        assert sc.install_claude_code(server_entry(python="/p", env={})) == "added"
+        assert [c[0] for c in calls] == [r"C:\npm\claude.cmd"] * 2
+        assert calls[1][1:5] == ["mcp", "add", "--scope", "user"]
+
+        sc.subprocess.run = boom
+        try:
+            sc.install_claude_code(server_entry(python="/p", env={}))
+        except SetupError as exc:
+            assert "could not run" in str(exc)
+        else:
+            raise AssertionError("OSError must become SetupError")
+    finally:
+        sc.shutil.which, sc.subprocess.run = old_which, old_run
