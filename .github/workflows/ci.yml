@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   test:
-    name: tests (py${{ matrix.python }}, ${{ matrix.install }})
+    name: tests (${{ matrix.os }}, py${{ matrix.python }}, ${{ matrix.install }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     strategy:
