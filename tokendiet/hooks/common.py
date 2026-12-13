@@ -78,7 +78,7 @@ class HookContext:
         runs = self.settings.home / "runs"
         runs.mkdir(parents=True, exist_ok=True)
         path = runs / f"{time.strftime('%Y%m%d-%H%M%S')}-{secrets.token_hex(3)}.log"
-        path.write_text(text, encoding="utf-8", errors="replace")
+        path.write_text(text, encoding="utf-8", errors="replace", newline="")  # keep the bytes as captured
         old = sorted(runs.glob("*.log"))[:-RUNS_KEEP]
         for p in old:
             try:

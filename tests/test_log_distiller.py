@@ -57,7 +57,7 @@ CASES = {
 
 def test_fixtures_distill_to_root_cause():
     for name, (fmt, must, must_not) in CASES.items():
-        raw = (FIX / name).read_text()
+        raw = (FIX / name).read_text(encoding="utf-8")
         d = distill(raw, max_lines=60)
         assert d.format == fmt, (name, d.format, d.scores)
         for needle in must:
@@ -71,15 +71,15 @@ def test_fixtures_distill_to_root_cause():
 
 
 def test_exit_codes():
-    assert distill((FIX / "docker_buildkit.log").read_text()).exit_code == 1
-    assert distill((FIX / "gha_pytest.log").read_text()).exit_code == 1
-    assert distill((FIX / "service.log").read_text()).exit_code == 3
+    assert distill((FIX / "docker_buildkit.log").read_text(encoding="utf-8")).exit_code == 1
+    assert distill((FIX / "gha_pytest.log").read_text(encoding="utf-8")).exit_code == 1
+    assert distill((FIX / "service.log").read_text(encoding="utf-8")).exit_code == 3
     assert find_exit_code(["npm ERR! code ELIFECYCLE", "npm ERR! errno 2", "Command failed with exit code 2."]) == 2
     assert find_exit_code(["all good"]) is None
 
 
 def test_max_lines_budget_is_respected_and_priority_kept():
-    raw = (FIX / "maven.log").read_text()
+    raw = (FIX / "maven.log").read_text(encoding="utf-8")
     for budget in (10, 15, 25):
         d = distill(raw, max_lines=budget)
         assert d.output_lines <= budget, (budget, d.output_lines, d.text)
@@ -89,7 +89,7 @@ def test_max_lines_budget_is_respected_and_priority_kept():
 
 
 def test_format_hint_override_and_validation():
-    raw = (FIX / "pytest.log").read_text()
+    raw = (FIX / "pytest.log").read_text(encoding="utf-8")
     assert distill(raw, format_hint="generic_log").format == "generic_log"
     for bad in ({"format_hint": "cobol"}, {"max_lines": 5}, {"context": 99}):
         try:
@@ -155,7 +155,7 @@ def test_tool_file_path_claims_baseline_inline_does_not():
                     return "".join(x.text for x in r.content)
                 r = await c.call_tool("distill_log", {"raw_text_or_file_path": str(FIX / "maven.log")})
                 assert "BUILD FAILURE" in text(r)
-                r = await c.call_tool("distill_log", {"raw_text_or_file_path": (FIX / "tsc.log").read_text()})
+                r = await c.call_tool("distill_log", {"raw_text_or_file_path": (FIX / "tsc.log").read_text(encoding="utf-8")})
                 assert "TS2322" in text(r)
                 r = await c.call_tool("distill_log", {"raw_text_or_file_path": "/no/such/build.log"})
                 assert r.is_error and "no such file" in text(r)

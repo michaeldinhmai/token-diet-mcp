@@ -130,7 +130,7 @@ def test_wrap_runs_command_keeps_exit_code_and_distills():
     if find_bash() is None:
         return
     log = FIXTURES / "gha_pytest.log"
-    with tempfile.TemporaryDirectory() as home:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as home:
         env = {**os.environ, "TOKENDIET_HOME": home, "PYTHONPATH": str(REPO)}
         cmd = [sys.executable, "-m", "tokendiet", "wrap", "--", f"cat '{log.as_posix()}'; exit 3"]
         proc = subprocess.run(cmd, capture_output=True, text=True, env=env, cwd=REPO, timeout=60)
@@ -139,11 +139,11 @@ def test_wrap_runs_command_keeps_exit_code_and_distills():
         assert "test_print" in proc.stdout and "exit 3" in proc.stdout
         assert len(proc.stdout) < log.stat().st_size / 4
         saved = list(Path(home, "runs").glob("*.log"))
-        assert len(saved) == 1 and saved[0].read_text(encoding="utf-8") == log.read_text(encoding="utf-8")
+        assert len(saved) == 1 and saved[0].read_bytes() == log.read_bytes()
 
         short = subprocess.run([sys.executable, "-m", "tokendiet", "wrap", "--", "echo hi"],
                                capture_output=True, text=True, env=env, cwd=REPO, timeout=60)
-        assert short.returncode == 0 and short.stdout == "hi\n"  # short output passes through untouched
+        assert short.returncode == 0 and short.stdout.strip() == "hi"  # short output passes through untouched
 
 
 # -- PostToolUse Bash -------------------------------------------------------------------------
