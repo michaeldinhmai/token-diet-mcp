@@ -206,11 +206,11 @@ def install(plan: Plan, claude_md: bool = True, mcp: bool = True, dry_run: bool 
             report.add(f"CLAUDE.md: already up to date ({md_path})")
 
     if mcp:
-        from tokendiet.setup_clients import SetupError, claude_code_command, install_claude_code, server_entry
+        from tokendiet.setup_clients import SetupError, install_claude_code, server_entry
 
         entry = server_entry(python=plan.python)
         if dry_run:
-            report.add("would run: " + " ".join(claude_code_command(entry)))
+            report.add("would run: " + manual_mcp_command(entry, plan.platform))
         else:
             try:
                 install_claude_code(entry)
@@ -218,10 +218,21 @@ def install(plan: Plan, claude_md: bool = True, mcp: bool = True, dry_run: bool 
             except SetupError as exc:
                 report.ok = False
                 report.add(f"MCP server: not registered ({exc})")
-                report.add("  run: " + " ".join(claude_code_command(entry)))
+                report.add("  run: " + manual_mcp_command(entry, plan.platform))
     if not dry_run:
         report.add("restart Claude Code (or run /hooks) to load the hooks; `python -m tokendiet stats` shows savings")
     return report
+
+
+def manual_mcp_command(entry: dict[str, Any], platform: str) -> str:
+    """The `claude mcp add` line to paste. On Windows it goes through cmd /c: PowerShell drops
+    the `--` when calling the claude.cmd shim, and claude then rejects `-m` as its own option."""
+    from tokendiet.setup_clients import claude_code_command
+
+    parts = claude_code_command(entry)
+    if platform.startswith("win"):
+        return 'cmd /c "' + " ".join(f'""{p}""' if " " in p else p for p in parts) + '"'
+    return " ".join(parts)
 
 
 def uninstall(claude_md: bool = True, dry_run: bool = False, config_dir: Path | None = None) -> Report:
