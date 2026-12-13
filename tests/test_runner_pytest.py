@@ -18,7 +18,7 @@ PY = Path(sys.executable).name
 
 
 def test_run_and_distill_tool_and_audit():
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         cwd = Path(tmp).resolve()
         (cwd / "test_x.py").write_text(
             "import pytest\n\n@pytest.mark.parametrize('n', range(20))\n"

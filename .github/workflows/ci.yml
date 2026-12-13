@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   test:
-    name: tests (py${{ matrix.python }}, ${{ matrix.install }})
+    name: tests (${{ matrix.os }}, py${{ matrix.python }}, ${{ matrix.install }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     strategy:
@@ -30,6 +30,14 @@ jobs:
           - os: macos-latest
             python: "3.13"
             install: all-extras
+          # Windows: the Claude Code hooks have Windows-only paths (Git Bash lookup,
+          # forward-slash python path, PowerShell fallback).
+          - os: windows-latest
+            python: "3.13"
+            install: all-extras
+    defaults:
+      run:
+        shell: bash
     steps:
       # This repository uses git's SHA-256 object format, which actions/checkout
       # can't fetch (it initializes a SHA-1 repo). Check out by hand instead.
@@ -73,6 +81,10 @@ jobs:
           python -m tokendiet init
           python -m tokendiet stats
           python -m tokendiet mcp-setup --client cursor
+          CLAUDE_CONFIG_DIR="$RUNNER_TEMP/claude" python -m tokendiet install-hooks --no-mcp
+          echo '{"hook_event_name":"SessionStart","source":"startup","cwd":"."}' | python -m tokendiet hook
+          python -m tokendiet wrap -- 'echo wrapped ok'
+          CLAUDE_CONFIG_DIR="$RUNNER_TEMP/claude" python -m tokendiet uninstall-hooks
           python -m tokendiet cache-calibrate
       # Real-model check of the semantic threshold. Downloads bge-small (~70 MB) from
       # Hugging Face, so it only runs in all-extras jobs and never fails the build.

@@ -6,6 +6,10 @@
     embed-warmup  fetch/load the local embedding model for the semantic cache
     cache-calibrate  measure paraphrase vs near-miss similarity to pick TOKENDIET_SIMILARITY
     mcp-setup   print or install client config for Claude Desktop, Claude Code, Cursor
+    install-hooks    make Claude Code use token-diet automatically (hooks + CLAUDE.md + MCP)
+    uninstall-hooks  remove those hooks and the CLAUDE.md block
+    hook        (called by Claude Code) handle one hook event from stdin
+    wrap        (called by the Bash hook) run a command and print its distilled output
 """
 
 from __future__ import annotations
@@ -105,6 +109,31 @@ def _cmd_setup(args: argparse.Namespace, _: Settings) -> int:
     return run(clients, write=args.write)
 
 
+def _cmd_install_hooks(args: argparse.Namespace, _: Settings) -> int:
+    from tokendiet.hooks.install import InstallError, Plan, install
+
+    plan = Plan(session=not args.no_session, read=not args.no_read, bash=not args.no_bash)
+    try:
+        report = install(plan, claude_md=not args.no_claude_md, mcp=not args.no_mcp, dry_run=args.dry_run)
+    except (InstallError, OSError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    print("\n".join(report.lines))
+    return 0 if report.ok else 1
+
+
+def _cmd_uninstall_hooks(args: argparse.Namespace, _: Settings) -> int:
+    from tokendiet.hooks.install import InstallError, uninstall
+
+    try:
+        report = uninstall(claude_md=not args.keep_claude_md, dry_run=args.dry_run)
+    except (InstallError, OSError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    print("\n".join(report.lines))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="tokendiet", description="Local-first token reduction for MCP clients.")
     parser.add_argument("--version", action="version", version=f"token-diet {__version__}")
@@ -138,10 +167,34 @@ def build_parser() -> argparse.ArgumentParser:
     )
     setup.add_argument("--write", action="store_true", help="install into the client's config (backs up first)")
     setup.set_defaults(func=_cmd_setup)
+
+    hooks = sub.add_parser("install-hooks", help="make Claude Code use token-diet automatically")
+    hooks.add_argument("--no-session", action="store_true", help="skip the SessionStart memory digest")
+    hooks.add_argument("--no-read", action="store_true", help="skip outlines for big file reads")
+    hooks.add_argument("--no-bash", action="store_true", help="skip distilling test/build output")
+    hooks.add_argument("--no-claude-md", action="store_true", help="don't touch ~/.claude/CLAUDE.md")
+    hooks.add_argument("--no-mcp", action="store_true", help="don't register the MCP server")
+    hooks.add_argument("--dry-run", action="store_true", help="show what would change")
+    hooks.set_defaults(func=_cmd_install_hooks)
+
+    unhooks = sub.add_parser("uninstall-hooks", help="remove token-diet's Claude Code hooks")
+    unhooks.add_argument("--keep-claude-md", action="store_true", help="leave the CLAUDE.md block")
+    unhooks.add_argument("--dry-run", action="store_true")
+    unhooks.set_defaults(func=_cmd_uninstall_hooks)
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    # Hot paths called by Claude Code: skip argparse and Settings validation errors.
+    if argv[:1] == ["hook"]:
+        from tokendiet.hooks.handlers import main as hook_main
+
+        return hook_main()
+    if argv[:1] == ["wrap"]:
+        from tokendiet.hooks.bash import wrap_main
+
+        return wrap_main(argv[1:])
     args = build_parser().parse_args(argv)
     try:
         settings = Settings.from_env()
