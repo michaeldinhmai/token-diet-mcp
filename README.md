@@ -26,7 +26,7 @@ token-diet-mcp/
 │   ├── log_distiller/
 │   │   ├── text.py           # ANSI/\r/timestamp cleanup, repeat + frame collapsing
 │   │   ├── detect.py         # weighted signature scoring per format
-│   │   ├── pipelines.py      # python_traceback, pytest, playwright, gradle_java, node_ts, docker_ci, generic_log
+│   │   ├── pipelines.py      # python_traceback, pytest, playwright, gradle_java, node_ts, docker_ci, status_lines, generic_log
 │   │   ├── core.py           # distill(): detect -> extract -> fit to max_lines
 │   │   ├── runner.py         # guarded subprocess runner (allowlist, no shell, timeout)
 │   │   └── tools.py          # distill_log, run_and_distill
@@ -148,6 +148,16 @@ elsewhere are not. `./gradlew`-style paths must sit inside `cwd`. Timeout kills 
 capped at 16 MB. Every attempt, allowed or denied, lands in `command_runs`. The tool is annotated
 destructive, so clients ask before each call. This blocks casual `rm`/`curl`/`git push`; it is not a
 sandbox, since `npm run x` and `make` run whatever the project defines.
+
+Bare executables resolve in the project's virtualenv first: a `.venv`, `venv` or `env` directory with
+a `pyvenv.cfg`, in `cwd` or a parent up to the git root (`bin/` on macOS/Linux, `Scripts\` on Windows).
+`python`, `python3` and `py` all map to that venv's python, and the child process gets `VIRTUAL_ENV`
+and the venv on `PATH`, so a runner that calls `python` itself stays in the venv too. With no venv,
+the MCP server's own `PATH` decides. The output header says `[venv: .venv]` when one was used.
+
+`status_lines` handles runners that print one `ok <name>` / `FAIL <name>` line per check (a
+hand-rolled `tests/run_all.py`, TAP, shell harnesses): passing lines collapse to a count, and each
+FAIL keeps the lines printed right after it, grouped under the test file that produced it.
 
 `distill_log` only claims token savings when given a file path: text pasted into the call was already
 paid for when the model wrote it.

@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import re
 
-FORMATS = ("python_traceback", "pytest", "playwright", "gradle_java", "node_ts", "docker_ci", "generic_log")
+FORMATS = ("python_traceback", "pytest", "playwright", "gradle_java", "node_ts", "docker_ci", "status_lines",
+           "generic_log")
 
 _SIGNATURES: dict[str, list[tuple[re.Pattern[str], int, int]]] = {
     "pytest": [
@@ -42,6 +43,13 @@ _SIGNATURES: dict[str, list[tuple[re.Pattern[str], int, int]]] = {
         (re.compile(r"^\s+at .+\.[cm]?[jt]sx?:\d+:\d+\)?$", re.M), 2, 5),
         (re.compile(r"node_modules"), 1, 3),
         (re.compile(r"^✖ \d+ problems?", re.M), 10, 1),
+    ],
+    "status_lines": [
+        (re.compile(r"^(?:ok|PASS(?:ED)?)\s+\S", re.M), 2, 20),
+        (re.compile(r"^(?:FAIL(?:ED)?|not ok)\s+\S", re.M), 2, 5),
+        (re.compile(r"^\s*\d+ of \d+ \S+ passed\b", re.M), 15, 1),
+        (re.compile(r"^\d+ failed\s*$", re.M), 3, 2),
+        (re.compile(r"^1\.\.\d+\s*$", re.M), 10, 1),
     ],
     "docker_ci": [
         (re.compile(r"^#\d+ \[", re.M), 3, 5),

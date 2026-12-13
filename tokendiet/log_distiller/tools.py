@@ -9,7 +9,7 @@ from pathlib import Path
 from mcp.server.mcpserver.exceptions import ToolError
 
 from tokendiet.log_distiller.core import distill
-from tokendiet.log_distiller.runner import CommandDenied, check_command, run
+from tokendiet.log_distiller.runner import CommandDenied, check_command, find_venv, run
 from tokendiet.mcp_server import DietResult, TokenDietServer
 
 MODULE = "log_distiller"
@@ -45,7 +45,7 @@ def register(server: TokenDietServer) -> None:
         """Reduce a build/test/CI log to its root cause: failing tests, assertion lines, compiler
         errors, exception + user frames (library frames collapsed), exit code, summary.
         Pass a FILE PATH whenever you can: pasting the log as text costs the very tokens this saves.
-        format_hint: auto | python_traceback | pytest | playwright | gradle_java | node_ts | docker_ci | generic_log."""
+        format_hint: auto | python_traceback | pytest | playwright | gradle_java | node_ts | docker_ci | status_lines | generic_log."""
         source = raw_text_or_file_path
         from_file = False
         if _looks_like_path(source):
@@ -104,6 +104,9 @@ def register(server: TokenDietServer) -> None:
         raw_tokens = rt.counter.count(res.output)
         status = "timed out" if res.timed_out else f"exit {res.exit_code}"
         header = f"$ {shlex.join([Path(argv[0]).name, *argv[1:]])}  ({status}, {res.duration_ms / 1000:.1f}s)"
+        venv = find_venv(workdir)
+        if venv is not None and Path(argv[0]).is_relative_to(venv):
+            header += f"  [venv: {os.path.relpath(venv, workdir)}]"
         text = header + "\n" + dist.text
         _audit(
             rt, command, workdir, allowed=True, exit_code=res.exit_code, duration_ms=res.duration_ms,
